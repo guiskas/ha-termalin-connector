@@ -30,6 +30,9 @@ case "$1" in
   run) ;;
   *) exit 1 ;;
 esac
+test "$HOME" = /data/termalin
+test "$XDG_CONFIG_HOME" = /data/termalin
+test "$SSL_CERT_FILE" = /etc/ssl/certs/ca-certificates.crt
 if [ -f "$HOME/termalin-agent/config.json" ]; then
   test -z "${TERMALIN_TOKEN+x}"
   test -z "${TERMALIN_TARGET+x}"

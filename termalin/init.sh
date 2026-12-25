@@ -69,4 +69,8 @@ else
 fi
 
 echo '[INFO] Starting Termalin Connector as UID 10001.'
-exec su-exec 10001:10001 termalin-agent run
+# su-exec sets HOME itself (to / when the numeric UID has no passwd entry).
+# Restore the intended directories after privilege reduction, without putting
+# the enrollment token in the argument list.
+exec su-exec 10001:10001 env HOME="$DIR" XDG_CONFIG_HOME="$DIR" \
+    SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt termalin-agent run

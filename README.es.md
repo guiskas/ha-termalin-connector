@@ -4,7 +4,7 @@ Aplicación comunitaria no oficial para ejecutar Termalin Connector en Home Assi
 
 ## Instalación
 
-Una vez publicado el repositorio, añade `https://github.com/guiskas/ha-termalin-connector` en **Ajustes → Aplicaciones → Instalar aplicación → Repositorios**. Instala Termalin Connector for Home Assistant y consulta la pestaña Documentación.
+Añade `https://github.com/guiskas/ha-termalin-connector` en **Ajustes → Aplicaciones → Instalar aplicación → Repositorios**. Instala Termalin Connector for Home Assistant y consulta la pestaña Documentación.
 
 El Connector está desactivado por defecto. Introduce el token de registro (o URL oficial), destino SSH y usuario; activa el Connector. Una vez registrado, limpia el token. Antes de otorgar acceso SSH añade solo la línea CA de certificado que aparece en el registro, conserva las claves previas y limita el acceso en Termalin. No desactives la protección de Home Assistant.
 

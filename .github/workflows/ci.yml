@@ -19,7 +19,9 @@ jobs:
             arch: arm64
     runs-on: ${{ matrix.runner }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - name: Shell tests
         run: sh tests/test_helpers.sh
       - name: Build candidate

@@ -6,7 +6,7 @@ An unofficial Home Assistant OS app that runs the official Termalin Connector as
 
 **Experimental release candidate, AMD64 and ARM64 (Home Assistant `aarch64`).** This is an independent community project, not affiliated with or supported by Termalin or Home Assistant. The private 0.1.2 prototype has passed real enrollment, SSH/MCP access and reconnection without a token on AMD64 HAOS 18.4. This public version uses the same agent version and additionally targets ARM64. See [test status](TESTING.md) for what has actually been exercised.
 
-## Install (after the repository is published)
+## Install
 
 [![Add repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fguiskas%2Fha-termalin-connector)
 
