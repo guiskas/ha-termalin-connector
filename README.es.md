@@ -1,6 +1,6 @@
 # Termalin Connector for Home Assistant
 
-Aplicación comunitaria no oficial para ejecutar Termalin Connector en Home Assistant OS. Compatible a nivel de empaquetado con AMD64 y ARM64 (`aarch64`), sin publicar puertos ni necesitar acceso a Docker. La ejecución real en HAOS ARM64 sigue pendiente.
+Aplicación comunitaria no oficial para ejecutar Termalin Connector en Home Assistant OS. Ha superado las compilaciones nativas y las pruebas Docker sin conexión en AMD64 y ARM64 (`aarch64`), sin publicar puertos ni necesitar acceso a Docker desde el complemento. La ejecución real en HAOS ARM64 sigue pendiente. Consulta [GitHub Actions](https://github.com/guiskas/ha-termalin-connector/actions/runs/51854500427).
 
 ## Instalación
 
