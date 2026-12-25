@@ -1,0 +1,31 @@
+# Termalin Connector for Home Assistant
+
+[Español](README.es.md)
+
+An unofficial Home Assistant OS app that runs the official Termalin Connector as a non-root process, using persistent app data. A protected SSH app provides optional terminal/MCP access to Home Assistant; the Connector itself publishes no inbound port.
+
+**Experimental release candidate, AMD64 and ARM64 (Home Assistant `aarch64`).** This is an independent community project, not affiliated with or supported by Termalin or Home Assistant. The private 0.1.2 prototype has passed real enrollment, SSH/MCP access and reconnection without a token on AMD64 HAOS 18.4. This public version uses the same agent version and additionally targets ARM64. See [test status](TESTING.md) for what has actually been exercised.
+
+## Install (after the repository is published)
+
+[![Add repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fguiskas%2Fha-termalin-connector)
+
+1. Home Assistant → Settings → Apps → Install app → menu → Repositories.
+2. Add `https://github.com/guiskas/ha-termalin-connector` and find Termalin Connector for Home Assistant.
+3. Install, configure, start manually. Follow the [app documentation](termalin/DOCS.md).
+
+For unpublished local testing, copy the `termalin` directory into the local apps folder exposed by the SSH app (commonly `/local_apps` or `/addons`), refresh the app store, then install. Do not replace an already enrolled prototype without planning identity migration. The app builds locally from a pinned, multi-architecture upstream OCI index.
+
+## Development
+
+Run `sh tests/test_helpers.sh` from the repository root. CI performs shell and token checks, separate native AMD64/ARM64 Docker builds, binary version verification, and offline startup/identity tests with synthetic data. These are not a substitute for real HAOS ARM64 testing or cloud enrollment testing.
+
+## Author
+
+Created by [guiskas](https://github.com/guiskas). Independent community project.
+
+## Upstream and licensing
+
+The wrapper and documentation are MIT-licensed. The Dockerfile uses the upstream Termalin image as a build input; this repository does not include or relicense its proprietary agent binary. See the [official Connector documentation](https://termal.in/connector-docker/) and [upstream repository](https://github.com/termalinapp/termalin) for its terms and usage. Home Assistant documentation: https://contributors.home-assistant.io/apps/first-app/.
+
+The app icon is original neutral artwork (see `scripts/make_icon.py`), not the Termalin trademark. Pre-built image redistribution is not included in this candidate; the Supervisor builds locally.
