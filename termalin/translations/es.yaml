@@ -7,7 +7,10 @@ configuration:
     description: Token de un solo uso o URL oficial de instalación. Bórralo tras el registro y no lo compartas.
   target:
     name: Destino SSH
-    description: Host y puerto SSH accesibles desde la aplicación. Solo se usan durante el primer registro.
+    description: Deja vacío para detectar automáticamente o indica host o host:puerto (puerto 22 por defecto). Solo se usa durante el primer registro.
+  ssh_mode:
+    name: Modo de detección SSH
+    description: Auto detecta una aplicación SSH compatible iniciada y su puerto. Manual requiere un destino explícito. Un destino no vacío tiene prioridad sobre la detección.
   ssh_user:
     name: Usuario SSH
-    description: Usuario configurado en el servidor SSH de destino. Solo se utiliza durante el primer registro.
+    description: Indica el usuario exacto configurado en la aplicación SSH. Supervisor protege las credenciales de otras aplicaciones. Solo se usa durante el primer registro.

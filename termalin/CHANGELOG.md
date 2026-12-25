@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.1 — experimental
+
+- Detect the official Terminal & SSH and Advanced SSH & Web Terminal apps and their configured ports using the Supervisor default API role.
+- Check that the selected SSH app is started and has a network port; reject ambiguous selection and offer manual override.
+- Require a successful SSH host-key handshake before first enrollment; no login or token consumption on failure.
+- Allow manual host without port (defaults to 22), preserve explicit 0.2.0 targets and reuse saved identities unchanged.
+- Keep username manual: Supervisor restricts reading other apps' options to broader privileged roles.
+- Never install/start/change another app automatically; strip Supervisor API credentials before launching the agent.
+- Add synthetic discovery and connectivity checks to native AMD64/ARM64 CI.
+
 ## 0.2.0 — experimental release candidate
 
 - Clean public configuration, disabled by default, no site-specific defaults.

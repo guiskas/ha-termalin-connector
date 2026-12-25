@@ -14,7 +14,7 @@ An unofficial Home Assistant OS app that runs the official Termalin Connector as
 
 1. Home Assistant → Settings → Apps → Install app → menu → Repositories.
 2. Add `https://github.com/guiskas/ha-termalin-connector` and find Termalin Connector for Home Assistant.
-3. Install, configure, start manually. Follow the [app documentation](termalin/DOCS.md).
+3. Install and start a supported SSH app with its network port enabled. In the connector, leave the SSH target blank for automatic discovery (0.2.1) or enter an explicit target. Enter the SSH login username and enrollment token, enable and start manually. An SSH handshake is required before enrollment. Follow the [app documentation](termalin/DOCS.md).
 
 For unpublished local testing, copy the `termalin` directory into the local apps folder exposed by the SSH app (commonly `/local_apps` or `/addons`), refresh the app store, then install. Do not replace an already enrolled prototype without planning identity migration. The app builds locally from a pinned, multi-architecture upstream OCI index.
 

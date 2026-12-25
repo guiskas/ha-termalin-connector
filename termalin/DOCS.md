@@ -8,14 +8,21 @@ Unofficial community app for Home Assistant OS. It wraps the official Termalin C
 | --- | --- |
 | `enabled` | Explicitly start the connector; false by default. |
 | `token` | One-time enrollment token or the exact `https://termal.in/i/<token>` install URL. |
-| `target` | SSH server reachable from the app, e.g. `192.0.2.10:22` (documentation-only address; replace it). |
-| `ssh_user` | Login user configured on the target SSH server. |
+| `ssh_mode` | `auto` (default) detects a supported, running SSH app; `manual` requires a target. |
+| `target` | Leave blank for auto detection, or enter a reachable SSH host or host:port (port 22 if omitted). A nonempty target always overrides discovery to preserve 0.2.0 configurations. |
+| `ssh_user` | Exact login user configured on the target SSH server. Enter it manually. |
 
 1. Install and start an SSH app if terminal, CLI or MCP access is required. Keep its protection on and do not enable new privileges.
-2. Obtain an enrollment token from [Termalin](https://termal.in/account). Enter the token or URL locally. Configure the target and username, enable the connector and start it.
+2. Obtain an enrollment token from [Termalin](https://termal.in/account). Enter the token or URL locally. Choose auto or manual, enter the SSH username, enable the connector and start it. The startup log shows the destination and handshake result before enrollment. To check SSH without enrolling, leave the token empty and start with enabled=true: preflight runs and startup stops with an explicit missing-token notice.
 3. Check the log for enrollment and `tunnel up`. For SSH, add the **single** `cert-authority,principals=...` line printed by the connector to the target SSH app's authorized keys without removing existing keys. Use the actual SSH login username. Do not configure a global host CA or publish port 22 to the internet.
 4. Configure the minimum access policy in Termalin, ideally an allowlist of diagnostic commands; only then authorize SSH access. The SSH app may grant substantial access to HA configuration and Supervisor even while protection is enabled.
 5. Clear the enrollment token in the app configuration after successful registration and restart the connector. Confirm the same connector identity returns online. Start on boot is opt-in.
+
+## Automatic detection
+
+Auto mode checks the two known app slugs (Terminal & SSH and Advanced SSH & Web Terminal), their state, and their configured SSH port through the Supervisor API. A running app with its port enabled is required; the web terminal alone is insufficient. The detected target uses the HA host's internal Docker gateway and published SSH port. If both are running with enabled ports, discovery stops and asks for a manual target. For other SSH servers, different installations or unsupported network layouts, use manual mode.
+
+The standard Home Assistant configuration form remains static while the connector is stopped; detected values appear in its startup log, not as rewritten options. The Supervisor's default role cannot read other apps' options (which may contain passwords), so the username is intentionally manual. The preflight uses SSH host-key exchange without authenticating or modifying known_hosts. It checks SSH reachability, not the username, certificate trust or permissions; those are verified after registration and CA authorization. No SSH app is installed, started or reconfigured automatically.
 
 ## Existing identity
 
@@ -24,6 +31,8 @@ The upstream agent saves enrollment under `/data/termalin/termalin-agent`. This 
 An existing local experimental installation under a different slug is separate from this repository app. Installing this app does not import it. Keep the working local instance until the new release is validated; do not remove its data accidentally.
 
 ## Security and rollback
+
+The app requests the default Supervisor API role for read-only discovery calls; it does not request manager/admin. Supervisor credentials are removed before launching the unprivileged SSH probe and agent.
 
 The token field masks text in the UI, but Supervisor stores options on disk and may include them in backups. Treat the token, identity directory and backups as sensitive. Do not publish logs containing private credentials. The app does not need a Docker socket, host networking, added privileges or inbound ports. Its startup wrapper runs as container root only to set permissions in its own `/data/termalin` folder, then drops to UID/GID 10001 before invoking the agent. The SSH target itself is a distinct security boundary.
 

@@ -2,6 +2,7 @@
 set -eu
 umask 077
 . /usr/local/bin/helpers.sh
+. /usr/local/bin/ssh-discovery.sh
 
 DIR=/data/termalin
 OPTIONS=/data/options.json
@@ -13,7 +14,7 @@ if [ ! -r "$OPTIONS" ]; then
 fi
 
 enabled=$(jq -er '.enabled | if type == "boolean" then tostring else error("invalid enabled") end' "$OPTIONS")
-echo '=== Termalin Connector for Home Assistant 0.2.0 ==='
+echo '=== Termalin Connector for Home Assistant 0.2.1 ==='
 if [ "$enabled" != true ]; then
     echo '[OK] Connector disabled. Enable it in the app configuration to start.'
     exit 0
@@ -29,7 +30,7 @@ chmod 700 "$DIR"
 cd "$DIR"
 export HOME="$DIR" XDG_CONFIG_HOME="$DIR"
 export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
-su-exec 10001:10001 termalin-agent version
+su-exec 10001:10001 env -u SUPERVISOR_TOKEN -u HASSIO_TOKEN termalin-agent version
 
 if [ -L "$DIR/termalin-agent" ] || [ -L "$STATE" ]; then
     echo '[ERROR] Invalid identity path.'
@@ -52,21 +53,42 @@ else
         exit 1
     fi
     unset raw
-    if [ -z "$token" ]; then
-        echo '[ERROR] Enrollment requires a token or official install URL.'
-        exit 1
-    fi
     target=$(jq -er '.target // "" | if type == "string" then . else error("invalid target type") end' "$OPTIONS")
     user=$(jq -er '.ssh_user // "" | if type == "string" then . else error("invalid username type") end' "$OPTIONS")
-    if [ -z "$target" ] || [ -z "$user" ]; then
-        echo '[ERROR] Set the SSH target (host:port) and login username.'
+    mode=$(jq -er '.ssh_mode // "auto" | select(. == "auto" or . == "manual")' "$OPTIONS")
+    if [ -n "$target" ]; then
+        # Preserve explicitly configured targets from 0.2.0 upgrades.
+        if ! parse_target "$target"; then
+            echo '[ERROR] Invalid SSH target. Use host[:port] or [IPv6]:port.'
+            exit 1
+        fi
+    elif [ "$mode" = auto ]; then
+        discover_ssh || exit 1
+    else
+        echo '[ERROR] Manual mode requires an SSH target.'
+        exit 1
+    fi
+    if ! probe_ssh; then
+        echo "[ERROR] No SSH handshake at $ssh_target. Check the SSH app, port and network. Token not used."
+        exit 1
+    fi
+    echo "[OK] SSH handshake at $ssh_target."
+    if ! valid_user "$user"; then
+        echo '[ERROR] Enter the configured SSH login username. Token not used.'
+        exit 1
+    fi
+    if [ -z "$token" ]; then
+        echo '[ERROR] SSH preflight passed. Enrollment requires a token or official install URL.'
         exit 1
     fi
     # The upstream agent receives the token through its environment, not argv.
-    export TERMALIN_TOKEN="$token" TERMALIN_TARGET="$target" TERMALIN_USER="$user"
+    export TERMALIN_TOKEN="$token" TERMALIN_TARGET="$ssh_target" TERMALIN_USER="$user"
     unset token
     echo '[INFO] Starting enrollment with the official agent.'
 fi
+
+# Never pass the Supervisor API token to the upstream connector.
+unset SUPERVISOR_TOKEN HASSIO_TOKEN
 
 echo '[INFO] Starting Termalin Connector as UID 10001.'
 # su-exec sets HOME itself (to / when the numeric UID has no passwd entry).

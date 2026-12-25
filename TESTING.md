@@ -1,5 +1,9 @@
 # Validation status — 2026-12-25
 
+## 0.2.1 validation
+
+The native AMD64 and ARM64 workflow includes synthetic Supervisor responses (both supported SSH apps, alternate port, stopped/missing/disabled apps, ambiguous selection and missing gateway), manual target validation, credential isolation and guard tests. A separate disposable fixture image starts a real OpenSSH server on loopback with networking disabled, verifying the actual host-key exchange and rejection after shutdown. The production image does not include that server. See the [CI workflow](https://github.com/guiskas/ha-termalin-connector/actions/workflows/ci.yml) for results. Real HAOS Supervisor discovery, cloud enrollment and real HAOS ARM64 are not covered by the synthetic fixtures.
+
 Test environment: HAOS 18.4, Core 2026.12.3, Supervisor 2026.12.4, AMD64. No private network values, connector IDs, real tokens or identity data are included. Upstream image index was fetched from GHCR and both platform-specific manifests were checked: Linux AMD64 and Linux ARM64, agent 0.2.13, UID/GID 10001, container mode enabled.
 
 | Check | 0.1.2 private prototype (AMD64) | 0.2.0 candidate (AMD64) |

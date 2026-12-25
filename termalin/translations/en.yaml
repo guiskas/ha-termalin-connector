@@ -7,7 +7,10 @@ configuration:
     description: One-time Termalin enrollment token or official install URL. Clear it after enrollment; never share it.
   target:
     name: SSH target
-    description: SSH host and port reachable from the app. Used only during first enrollment.
+    description: Leave empty for auto detection, or enter host or host:port (default port 22). Used only during first enrollment.
+  ssh_mode:
+    name: SSH detection mode
+    description: Auto detects a running supported SSH app and its port. Manual requires an explicit target. Any nonempty target overrides auto detection.
   ssh_user:
     name: SSH username
-    description: Username configured on the target SSH server. Used only during first enrollment.
+    description: Enter the exact login user configured in the SSH app. Supervisor protects other apps' credentials. Used only during first enrollment.
