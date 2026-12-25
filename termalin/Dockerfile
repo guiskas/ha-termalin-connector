@@ -3,7 +3,7 @@ FROM ghcr.io/termalinapp/termalin-connector@sha256:899cf1bdabbba0849290027c4488b
 
 FROM alpine:3.23
 ENV TERMALIN_CONTAINER=1
-RUN apk add --no-cache ca-certificates jq su-exec curl openssh-keyscan
+RUN apk add --no-cache ca-certificates jq su-exec curl openssh-client-common
 COPY --from=connector /usr/local/bin/termalin-agent /usr/local/bin/termalin-agent
 COPY init.sh /usr/local/bin/init.sh
 COPY helpers.sh /usr/local/bin/helpers.sh
