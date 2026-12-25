@@ -1,0 +1,13 @@
+configuration:
+  enabled:
+    name: Enable Connector
+    description: Start the outbound connector. Disabled by default for a fresh installation.
+  token:
+    name: Enrollment token or URL
+    description: One-time Termalin enrollment token or official install URL. Clear it after enrollment; never share it.
+  target:
+    name: SSH target
+    description: SSH host and port reachable from the app. Used only during first enrollment.
+  ssh_user:
+    name: SSH username
+    description: Username configured on the target SSH server. Used only during first enrollment.

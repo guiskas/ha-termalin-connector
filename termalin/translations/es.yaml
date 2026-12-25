@@ -1,0 +1,13 @@
+configuration:
+  enabled:
+    name: Habilitar Connector
+    description: Inicia el conector saliente. Desactivado por defecto en instalaciones nuevas.
+  token:
+    name: Token o URL de registro
+    description: Token de un solo uso o URL oficial de instalación. Bórralo tras el registro y no lo compartas.
+  target:
+    name: Destino SSH
+    description: Host y puerto SSH accesibles desde la aplicación. Solo se usan durante el primer registro.
+  ssh_user:
+    name: Usuario SSH
+    description: Usuario configurado en el servidor SSH de destino. Solo se utiliza durante el primer registro.

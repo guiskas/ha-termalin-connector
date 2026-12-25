@@ -1,0 +1,22 @@
+name: Termalin Connector for Home Assistant
+version: "0.2.0"
+slug: termalin_connector
+description: Unofficial Termalin Connector for Home Assistant OS
+url: https://github.com/guiskas/ha-termalin-connector
+arch:
+  - amd64
+  - aarch64
+startup: services
+boot: manual
+stage: experimental
+init: false
+options:
+  enabled: false
+  token: ""
+  target: ""
+  ssh_user: ""
+schema:
+  enabled: bool
+  token: password?
+  target: str?
+  ssh_user: str?

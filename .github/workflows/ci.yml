@@ -1,0 +1,32 @@
+name: Validate connector app
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            platform: linux/amd64
+            arch: amd64
+          - runner: ubuntu-24.04-arm
+            platform: linux/arm64
+            arch: arm64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shell tests
+        run: sh tests/test_helpers.sh
+      - name: Build candidate
+        run: docker build --platform '${{ matrix.platform }}' -t ha-termalin-connector:ci termalin
+      - name: Verify native image architecture
+        run: test "$(docker image inspect --format '{{.Architecture}}' ha-termalin-connector:ci)" = '${{ matrix.arch }}'
+      - name: Offline upstream binary version
+        run: docker run --rm --network none --user 10001:10001 --entrypoint /usr/local/bin/termalin-agent ha-termalin-connector:ci version | grep -Fx 'termalin-agent 0.2.13'
+      - name: Offline startup and identity tests
+        run: docker run --rm --network none --tmpfs /data:rw,nosuid,nodev,size=16m --mount type=bind,src="$PWD/tests/container_smoke.sh",dst=/container_smoke.sh,readonly --entrypoint /bin/sh ha-termalin-connector:ci /container_smoke.sh

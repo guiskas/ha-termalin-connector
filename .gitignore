@@ -1,0 +1,8 @@
+.env
+*.pem
+*.key
+options.json
+config.json
+termalin-agent/
+__pycache__/
+*.zip

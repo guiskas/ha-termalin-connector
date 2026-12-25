@@ -1,0 +1,72 @@
+#!/bin/sh
+set -eu
+umask 077
+. /usr/local/bin/helpers.sh
+
+DIR=/data/termalin
+OPTIONS=/data/options.json
+STATE="$DIR/termalin-agent/config.json"
+
+if [ ! -r "$OPTIONS" ]; then
+    echo '[ERROR] Home Assistant options are unavailable.'
+    exit 1
+fi
+
+enabled=$(jq -er '.enabled | if type == "boolean" then tostring else error("invalid enabled") end' "$OPTIONS")
+echo '=== Termalin Connector for Home Assistant 0.2.0 ==='
+if [ "$enabled" != true ]; then
+    echo '[OK] Connector disabled. Enable it in the app configuration to start.'
+    exit 0
+fi
+
+if [ -L "$DIR" ] || { [ -e "$DIR" ] && [ ! -d "$DIR" ]; }; then
+    echo '[ERROR] Invalid persistent directory.'
+    exit 1
+fi
+mkdir -p "$DIR"
+chown 10001:10001 "$DIR"
+chmod 700 "$DIR"
+cd "$DIR"
+export HOME="$DIR" XDG_CONFIG_HOME="$DIR"
+export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+su-exec 10001:10001 termalin-agent version
+
+if [ -L "$DIR/termalin-agent" ] || [ -L "$STATE" ]; then
+    echo '[ERROR] Invalid identity path.'
+    exit 1
+fi
+
+if [ -e "$STATE" ]; then
+    if [ ! -f "$STATE" ] || [ ! -s "$STATE" ] || ! su-exec 10001:10001 /bin/sh -c 'test -r "$1"' sh "$STATE"; then
+        echo '[ERROR] Saved identity is inaccessible; no new enrollment attempted.'
+        exit 1
+    fi
+    # Enrollment settings are one-time inputs. The official agent loads its
+    # identity and destination from its own persistent configuration.
+    unset TERMALIN_TOKEN TERMALIN_TARGET TERMALIN_USER
+    echo '[OK] Reusing enrolled identity (no token).'
+else
+    raw=$(jq -er '.token // "" | if type == "string" then . else error("invalid token type") end' "$OPTIONS")
+    if ! token=$(normalize_token "$raw"); then
+        echo '[ERROR] Invalid token or official enrollment URL format.'
+        exit 1
+    fi
+    unset raw
+    if [ -z "$token" ]; then
+        echo '[ERROR] Enrollment requires a token or official install URL.'
+        exit 1
+    fi
+    target=$(jq -er '.target // "" | if type == "string" then . else error("invalid target type") end' "$OPTIONS")
+    user=$(jq -er '.ssh_user // "" | if type == "string" then . else error("invalid username type") end' "$OPTIONS")
+    if [ -z "$target" ] || [ -z "$user" ]; then
+        echo '[ERROR] Set the SSH target (host:port) and login username.'
+        exit 1
+    fi
+    # The upstream agent receives the token through its environment, not argv.
+    export TERMALIN_TOKEN="$token" TERMALIN_TARGET="$target" TERMALIN_USER="$user"
+    unset token
+    echo '[INFO] Starting enrollment with the official agent.'
+fi
+
+echo '[INFO] Starting Termalin Connector as UID 10001.'
+exec su-exec 10001:10001 termalin-agent run
