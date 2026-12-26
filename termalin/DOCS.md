@@ -12,7 +12,7 @@ Unofficial community app for Home Assistant OS. It wraps the official Termalin C
 | `target` | Leave blank for auto detection, or enter a reachable SSH host or host:port (port 22 if omitted). A nonempty target always overrides discovery to preserve 0.2.0 configurations. |
 | `ssh_user` | Exact login user configured on the target SSH server. Enter it manually. |
 
-1. Install and start an SSH app if terminal, CLI or MCP access is required. Keep its protection on and do not enable new privileges.
+1. Install and start a supported SSH server app with its network port enabled, or provide an existing reachable SSH server. Keep its protection on and do not enable new privileges.
 2. Obtain an enrollment token from [Termalin](https://termal.in/account). Enter the token or URL locally. Choose auto or manual, enter the SSH username, enable the connector and start it. The startup log shows the destination and handshake result before enrollment. To check SSH without enrolling, leave the token empty and start with enabled=true: preflight runs and startup stops with an explicit missing-token notice.
 3. Check the log for enrollment and `tunnel up`. For SSH, add the **single** `cert-authority,principals=...` line printed by the connector to the target SSH app's authorized keys without removing existing keys. Use the actual SSH login username. Do not configure a global host CA or publish port 22 to the internet.
 4. Configure the minimum access policy in Termalin, ideally an allowlist of diagnostic commands; only then authorize SSH access. The SSH app may grant substantial access to HA configuration and Supervisor even while protection is enabled.
@@ -23,6 +23,10 @@ Unofficial community app for Home Assistant OS. It wraps the official Termalin C
 Auto mode checks the two known app slugs (Terminal & SSH and Advanced SSH & Web Terminal), their state, and their configured SSH port through the Supervisor API. A running app with its port enabled is required; the web terminal alone is insufficient. The detected target uses the HA host's internal Docker gateway and published SSH port. If both are running with enabled ports, discovery stops and asks for a manual target. For other SSH servers, different installations or unsupported network layouts, use manual mode.
 
 The standard Home Assistant configuration form remains static while the connector is stopped; detected values appear in its startup log, not as rewritten options. The Supervisor's default role cannot read other apps' options (which may contain passwords), so the username is intentionally manual. The preflight uses SSH host-key exchange without authenticating or modifying known_hosts. It checks SSH reachability, not the username, certificate trust or permissions; those are verified after registration and CA authorization. No SSH app is installed, started or reconfigured automatically.
+
+## Start on boot
+
+Once enrollment and SSH/MCP commands work, clear the token, restart the app manually and verify that the same connector identity returns online. Then enable **Start on boot** on the app's Information page; this overrides the manual boot default without changing the app code. Ensure the SSH server app also starts automatically. Leave the connector's `enabled` option set to true. A full HAOS reboot interrupts automations and remote access; schedule it only when safe. After reboot, verify the connector is started, the token remains empty, the same identity is online, and commands succeed. Watchdog and automatic updates are separate settings and need not be enabled for this procedure.
 
 ## Existing identity
 

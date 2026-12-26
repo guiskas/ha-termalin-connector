@@ -1,8 +1,32 @@
-# Validation status — 2026-12-25
+# Validation status — 2026-12-26
 
-## 0.2.1 validation
+## 0.2.1 — real HAOS AMD64 validation (2026-12-26)
 
-The native AMD64 and ARM64 workflow includes synthetic Supervisor responses (both supported SSH apps, alternate port, stopped/missing/disabled apps, ambiguous selection and missing gateway), manual target validation, credential isolation and guard tests. A separate disposable fixture image starts a real OpenSSH server on loopback with networking disabled, verifying the actual host-key exchange and rejection after shutdown. The production image does not include that server. See the [CI workflow](https://github.com/guiskas/ha-termalin-connector/actions/workflows/ci.yml) for results. Real HAOS Supervisor discovery, cloud enrollment and real HAOS ARM64 are not covered by the synthetic fixtures.
+Environment: physical HAOS AMD64 (`generic-x86-64`), HAOS 18.4, Core 2026.12.3, Supervisor 2026.12.4, Advanced SSH & Web Terminal 24.2.1, Termalin Agent 0.2.13. Public repository installation, not the local prototype. Network addresses, identity values, tokens, CA lines and private logs are deliberately omitted.
+
+| Check | Result |
+| --- | --- |
+| Install public app from GitHub | PASS |
+| Automatic discovery of running SSH app and configured port | PASS |
+| Real SSH host-key handshake | PASS |
+| Missing token rejected before enrollment | PASS |
+| Registration with Termalin and outbound tunnel | PASS |
+| SSH authentication and real MCP commands / Supervisor read access | PASS |
+| Token cleared and app restarted; same connector identity returns | PASS |
+| Protection enabled; security rating 7/8 | PASS |
+| Supervisor start-on-boot setting | PASS — explicitly set to auto; manual remains the packaged default |
+| Full HAOS reboot and autonomous reconnection (no manual app start) | PASS — same identity, token empty, SSH/MCP commands work |
+| Physical HAOS ARM64 installation, enrollment, reconnect | Pending compatible test device |
+
+The opt-in boot setting was changed from manual to auto with explicit authorization; the SSH app already had automatic startup enabled. A full host reboot was issued and the host boot timestamp changed. The connector went offline and then returned online under the same identity without a manual start. A fresh MCP session confirmed auto boot, started state, protection enabled, rating 7/8, enabled=true and empty token; startup logs showed `Reusing enrolled identity (no token)` and `tunnel up`. The SSH server app also started. Watchdog remained disabled; no credentials or other server settings were changed.
+
+The public app is experimental; these results cover the tested installation only. No HAOS ARM64 hardware or alternative SSH-app configuration was exercised on real HAOS.
+
+## 0.2.1 — native CI (2026-12-26)
+
+The native AMD64 and ARM64 workflow includes synthetic Supervisor responses (both supported SSH apps, alternate port, stopped/missing/disabled apps, ambiguous selection and missing gateway), manual target validation, credential isolation and guard tests. A separate disposable fixture image starts a real OpenSSH server on loopback with networking disabled, verifying the actual host-key exchange and rejection after shutdown. The production image does not include that server. [Corrected CI run](https://github.com/guiskas/ha-termalin-connector/actions/runs/51860528785), commit `45ac0e1160151d471d4e216ccb41a2265b691cc4`: PASS on native AMD64 and ARM64, 47 passing check messages each, image architecture and official agent version verified. The [first run](https://github.com/guiskas/ha-termalin-connector/actions/runs/51860436125) failed because the Alpine package name was incorrect; `openssh-client-common` fixed the build. Real HAOS discovery and cloud enrollment are validated separately above, not by the synthetic fixtures.
+
+## Historical 0.1.2 / 0.2.0 validation — 2026-12-25
 
 Test environment: HAOS 18.4, Core 2026.12.3, Supervisor 2026.12.4, AMD64. No private network values, connector IDs, real tokens or identity data are included. Upstream image index was fetched from GHCR and both platform-specific manifests were checked: Linux AMD64 and Linux ARM64, agent 0.2.13, UID/GID 10001, container mode enabled.
 
@@ -25,9 +49,9 @@ Test environment: HAOS 18.4, Core 2026.12.3, Supervisor 2026.12.4, AMD64. No pri
 | GitHub Actions | Not run | PASS on both native runners |
 | Public source repository | N/A | Published (experimental; no stable release tag) |
 
-The candidate was installed as a distinct local app. With no registration token and with its connector disabled, startup logged `Connector disabled`. It also correctly rejected a missing token and an invalid synthetic URL; Supervisor marked the intentionally failed run `error`, then recovered after restoring disabled defaults and starting again. The candidate is stopped with its token empty. The private enrolled connector remains operational and was not replaced. Do not equate these offline guards with real enrollment of the public candidate or ARM64 hardware testing.
+The candidate was installed as a distinct local app. With no registration token and with its connector disabled, startup logged `Connector disabled`. It also correctly rejected a missing token and an invalid synthetic URL; Supervisor marked the intentionally failed run `error`, then recovered after restoring disabled defaults and starting again. At that point in testing, the local candidate was stopped with its token empty and the private enrolled connector was not replaced. Do not equate these offline guards with real enrollment of the public candidate or ARM64 hardware testing.
 
 ## Native CI — 2026-12-25
 
 - [Run 1](https://github.com/guiskas/ha-termalin-connector/actions/runs/51854322785): both builds, architecture checks and real binary checks passed. The mock identity test failed because `su-exec` resets `HOME` for the numeric UID. No real credentials were used.
-- [Run 2](https://github.com/guiskas/ha-termalin-connector/actions/runs/51854500427), commit `fb76bd977428794ad00a219946d8f4c30538607e`: PASS on native AMD64 and ARM64 after explicitly restoring `HOME` and `XDG_CONFIG_HOME` after privilege reduction. Both jobs emitted 17 passing shell/guard checks, verified the architecture, ran official agent version 0.2.13, and verified synthetic identity reuse and failure on inaccessible state with networking disabled. Cloud enrollment and physical HAOS ARM64 have not been tested.
+- [Run 2](https://github.com/guiskas/ha-termalin-connector/actions/runs/51854500427), commit `fb76bd977428794ad00a219946d8f4c30538607e`: PASS on native AMD64 and ARM64 after explicitly restoring `HOME` and `XDG_CONFIG_HOME` after privilege reduction. Both jobs emitted 17 passing shell/guard checks, verified the architecture, ran official agent version 0.2.13, and verified synthetic identity reuse and failure on inaccessible state with networking disabled. Cloud enrollment of 0.2.0 and physical HAOS ARM64 were not tested in this run.

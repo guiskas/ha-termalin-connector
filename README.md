@@ -6,7 +6,7 @@
 
 An unofficial Home Assistant OS app that runs the official Termalin Connector as a non-root process, using persistent app data. A protected SSH app provides optional terminal/MCP access to Home Assistant; the Connector itself publishes no inbound port.
 
-**Experimental release candidate, AMD64 and ARM64 (Home Assistant `aarch64`).** This is an independent community project, not affiliated with or supported by Termalin or Home Assistant. The private 0.1.2 prototype has passed real enrollment, SSH/MCP access and reconnection without a token on AMD64 HAOS 18.4. The public candidate has passed native AMD64 and ARM64 builds and offline runtime tests in [GitHub Actions](https://github.com/guiskas/ha-termalin-connector/actions/runs/51854500427). Real HAOS ARM64 installation and enrollment remain unverified. See [test status](TESTING.md).
+**Experimental 0.2.1, AMD64 and ARM64 (Home Assistant `aarch64`).** This is an independent community project, not affiliated with or supported by Termalin or Home Assistant. The public 0.2.1 app has passed installation from GitHub, automatic SSH discovery, real cloud enrollment, SSH/MCP commands, and reconnection with the same identity after clearing the token on AMD64 HAOS 18.4. The opt-in start-on-boot setting was also validated with a full HAOS reboot: the same identity reconnected automatically without a token or manual app start. Both native AMD64 and ARM64 CI jobs passed [the 0.2.1 workflow](https://github.com/guiskas/ha-termalin-connector/actions/runs/51860528785) with 47 passing check messages each. Real HAOS ARM64 installation and enrollment remain unverified. See [test status](TESTING.md).
 
 ## Install
 
