@@ -8,6 +8,8 @@ La versión 0.2.2 añade un nombre visible configurable para los nuevos registro
 
 **Versión experimental actual: 0.2.3.** Nuevo icono y logotipo adaptados con permiso de Termalin; el código sigue siendo independiente y comunitario. Véase [condiciones de uso de marca](BRANDING.md).
 
+En la 0.2.3 se ha validado la instalación existente en HAOS AMD64 físico: nombre e identidad conservados, token vacío, acceso SSH/MCP con protección activa y reconexión autónoma tras un reinicio completo (aproximadamente 55 segundos de desconexión observada). Las [pruebas nativas AMD64/ARM64](https://github.com/guiskas/ha-termalin-connector/actions/runs/51986953974) han finalizado correctamente. La observación de estabilidad de 48 horas está en curso; siguen pendientes HAOS ARM64 físico y un nuevo registro real. Véase [detalle de pruebas](TESTING.md).
+
 ## Instalación
 
 **Importante: borra el token de un solo uso tras el registro, reinicia el complemento y comprueba que la misma identidad vuelve a conectar.**
