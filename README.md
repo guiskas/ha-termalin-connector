@@ -4,13 +4,15 @@
 
 [![Validate connector app](https://github.com/guiskas/ha-termalin-connector/actions/workflows/ci.yml/badge.svg)](https://github.com/guiskas/ha-termalin-connector/actions/workflows/ci.yml)
 
-An unofficial Home Assistant OS app that runs the official Termalin Connector as a non-root process, using persistent app data. A protected SSH app provides optional terminal/MCP access to Home Assistant; the Connector itself publishes no inbound port.
+An unofficial, community-maintained Home Assistant OS app that runs the official [Termalin](https://termal.in) Connector as a non-root process, using persistent app data. A protected SSH app provides optional terminal/MCP access to Home Assistant; the Connector itself publishes no inbound port.
 
-**Experimental 0.2.2, AMD64 and ARM64 (Home Assistant `aarch64`).** This is an independent community project, not affiliated with or supported by Termalin or Home Assistant. The public 0.2.1 app has passed installation from GitHub, automatic SSH discovery, real cloud enrollment, SSH/MCP commands, and reconnection with the same identity after clearing the token on AMD64 HAOS 18.4. The opt-in start-on-boot setting was also validated with a full HAOS reboot: the same identity reconnected automatically without a token or manual app start. Both native AMD64 and ARM64 CI jobs passed [the 0.2.1 workflow](https://github.com/guiskas/ha-termalin-connector/actions/runs/51860528785) with 47 passing check messages each. Real HAOS ARM64 installation and enrollment remain unverified. See [test status](TESTING.md).
+**Experimental 0.2.3, AMD64 and ARM64 (Home Assistant `aarch64`).** This is an independent community project, not affiliated with or supported by Termalin or Home Assistant. The public 0.2.1 app has passed installation from GitHub, automatic SSH discovery, real cloud enrollment, SSH/MCP commands, and reconnection with the same identity after clearing the token on AMD64 HAOS 18.4. The opt-in start-on-boot setting was also validated with a full HAOS reboot: the same identity reconnected automatically without a token or manual app start. Both native AMD64 and ARM64 CI jobs passed [the 0.2.1 workflow](https://github.com/guiskas/ha-termalin-connector/actions/runs/51860528785) with 47 passing check messages each. Real HAOS ARM64 installation and enrollment remain unverified. See [test status](TESTING.md).
 
-Version 0.2.2 adds a configurable connector display name (default HAOS) for new registrations. An in-place update from 0.2.1 on physical AMD64 HAOS passed: the existing custom display name, connector identity, empty token and automatic startup setting were preserved; the outbound tunnel and live SSH/MCP commands worked after the update. Protection remained enabled. Both [0.2.2 native CI jobs](https://github.com/guiskas/ha-termalin-connector/actions/runs/51875263857) passed with 59 check messages each. The full host reboot was tested on 0.2.1, not repeated on 0.2.2. Fresh cloud registration with 0.2.2 and physical ARM64 HAOS remain pending.
+Version 0.2.2 adds a configurable connector display name (default HAOS) for new registrations. An in-place update from 0.2.1 on physical AMD64 HAOS passed: the existing custom display name, connector identity, empty token and automatic startup setting were preserved; the outbound tunnel and live SSH/MCP commands worked after the update. Protection remained enabled. Both [0.2.2 native CI jobs](https://github.com/guiskas/ha-termalin-connector/actions/runs/51875263857) passed with 59 check messages each. A full HAOS reboot was also tested on 0.2.2: the same identity and name reconnected automatically without a token or manual app start (49 seconds observed offline); live SSH/MCP commands succeeded. Fresh cloud registration with 0.2.2 and physical ARM64 HAOS remain pending.
 
 ## Install
+
+**Important: clear the one-time enrollment token after successful registration, restart the app and confirm that the same identity reconnects.** Keep the token and persistent identity private.
 
 [![Add repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fguiskas%2Fha-termalin-connector)
 
@@ -19,6 +21,10 @@ Version 0.2.2 adds a configurable connector display name (default HAOS) for new 
 3. Install and start a supported SSH app with its network port enabled. In the connector, leave the SSH target blank for automatic discovery (0.2.1) or enter an explicit target. Enter the SSH login username and enrollment token, enable and start manually. An SSH handshake is required before enrollment. Follow the [app documentation](termalin/DOCS.md).
 
 For unpublished local testing, copy the `termalin` directory into the local apps folder exposed by the SSH app (commonly `/local_apps` or `/addons`), refresh the app store, then install. Do not replace an already enrolled prototype without planning identity migration. The app builds locally from a pinned, multi-architecture upstream OCI index.
+
+## Connector updates
+
+The agent is pinned to Termalin Connector 0.2.13 via a reviewed multi-architecture image digest. Upstream agent updates are delivered when the community add-on publishes an updated version and you install that app update (or enable Home Assistant's optional automatic app updates). The agent does not independently self-update inside the container.
 
 ## Development
 
@@ -32,4 +38,4 @@ Created by [guiskas](https://github.com/guiskas). Independent community project.
 
 The wrapper and documentation are MIT-licensed. The Dockerfile uses the upstream Termalin image as a build input; this repository does not include or relicense its proprietary agent binary. See the [official Connector documentation](https://termal.in/connector-docker/) and [upstream repository](https://github.com/termalinapp/termalin) for its terms and usage. Home Assistant documentation: https://contributors.home-assistant.io/apps/first-app/.
 
-The app icon is original neutral artwork (see `scripts/make_icon.py`), not the Termalin trademark. Pre-built image redistribution is not included in this candidate; the Supervisor builds locally.
+The adapted Termalin mascot is used with permission, solely for this unofficial community add-on. The artwork is not covered by the MIT license or licensed for other products or items sold. See [branding and artwork terms](BRANDING.md). Pre-built image redistribution is not included in this candidate; the Supervisor builds locally.

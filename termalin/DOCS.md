@@ -1,6 +1,8 @@
 # Termalin Connector for Home Assistant (experimental)
 
-Unofficial community app for Home Assistant OS. It wraps the official Termalin Connector container binary. It does not install a server on the Home Assistant host.
+Unofficial, community-maintained app for Home Assistant OS. It wraps the official [Termalin](https://termal.in) Connector container binary. It does not install a server on the Home Assistant host.
+
+**Important: clear the one-time enrollment token after successful registration, restart this app and verify that the same identity reconnects.**
 
 ## Configuration
 
@@ -51,4 +53,8 @@ To disconnect, stop or disable the app. For permanent revocation, remove the Con
 
 ## Limitations
 
-AMD64 and ARM64 (`aarch64` in Home Assistant). Both upstream platforms have been verified in the official OCI manifest; real HAOS ARM64 enrollment remains to be validated. No 32-bit ARM support in this release. No host OS installation or automatic SSH configuration. The Termalin service and a compatible account are required for cloud/MCP access. No guarantee of support by Termalin or Home Assistant. For updates, rebuild with a reviewed upstream multi-platform image digest; do not update the agent from inside the container.
+AMD64 and ARM64 (`aarch64` in Home Assistant). Both upstream platforms have been verified in the official OCI manifest; real HAOS ARM64 enrollment remains to be validated. No 32-bit ARM support in this release. No host OS installation or automatic SSH configuration. The Termalin service and a compatible account are required for cloud/MCP access. No guarantee of support by Termalin or Home Assistant. The official agent is pinned to 0.2.13 using a reviewed upstream multi-platform image digest. Users receive agent updates when a new add-on version is published and installed; optional Home Assistant app auto-updates can install those releases. Do not update the agent from inside the container.
+
+## Artwork
+
+The adapted mascot is used with Termalin’s permission exclusively for this unofficial community add-on. See [branding and artwork terms](https://github.com/guiskas/ha-termalin-connector/blob/main/BRANDING.md).

@@ -1,7 +1,7 @@
 name: Termalin Connector for Home Assistant
-version: "0.2.2"
+version: "0.2.3"
 slug: termalin_connector
-description: Unofficial Termalin Connector for Home Assistant OS
+description: Unofficial community-maintained Termalin Connector for Home Assistant OS
 url: https://github.com/guiskas/ha-termalin-connector
 arch:
   - amd64

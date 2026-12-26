@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.3 — experimental
+
+- Add the permitted Termalin mascot within a blue house as app icon and horizontal logo.
+- Clearly identify the app as unofficial and community-maintained in the store listing; keep the slug, identity and configuration unchanged.
+- Link to Termalin’s official website; document artwork restrictions separately from the MIT code license.
+- Highlight clearing the enrollment token and explain the pinned upstream agent update process.
+- Record the successful full HAOS AMD64 reboot and automatic reconnection in 0.2.2.
+- Validate the two PNG assets in CI; retain native AMD64 and ARM64 build and smoke checks.
+
 ## 0.2.2 — experimental
 
 - Default to HAOS for new Termalin connector registrations; allow a custom display name.

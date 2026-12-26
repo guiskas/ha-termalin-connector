@@ -1,4 +1,4 @@
-"""Generate an original neutral terminal icon; no third-party artwork."""
+"""Generate the original neutral fallback icon; never overwrite the permitted brand artwork."""
 from pathlib import Path
 import math
 import struct
@@ -48,4 +48,4 @@ for y in range(SIZE):
         row.extend((*rgb,round(alpha/len(samples))))
     rows.append(row)
 png=b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',SIZE,SIZE,8,6,0,0,0))+chunk(b'IDAT',zlib.compress(b''.join(rows),9))+chunk(b'IEND',b'')
-(Path(__file__).resolve().parents[1]/'termalin'/'icon.png').write_bytes(png)
+(Path(__file__).resolve().parent/'neutral-icon.png').write_bytes(png)

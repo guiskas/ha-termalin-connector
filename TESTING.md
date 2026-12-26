@@ -1,5 +1,9 @@
 # Validation status — 2026-12-26
 
+## 0.2.3 — branding and documentation
+
+The release retains the 0.2.2 enrollment and connection behavior and agent 0.2.13. The approved artwork is exported to transparent 128 × 128 and 250 × 100 PNG assets. CI validates artwork dimensions and continues the native AMD64/ARM64 checks. A successful installation or upgrade of 0.2.3 on physical HAOS is not yet asserted.
+
 ## 0.2.2 — connector display name
 
 The native CI suite checks the default name HAOS, explicitly configured and empty names, a custom Unicode name with spaces, invalid controls and length, and unchanged persisted identity even when a different enrollment name is configured. Name changes are supplied only during first enrollment via TERMALIN_NAME; no automatic renaming or cloud re-enrollment is attempted. [CI run](https://github.com/guiskas/ha-termalin-connector/actions/runs/51875263857): both AMD64 and ARM64 native jobs passed, with 59 passing check messages each. The in-place update was validated on physical HAOS AMD64; fresh cloud registration with 0.2.2 remains pending.
@@ -23,11 +27,11 @@ Environment: HAOS 18.4, Core 2026.12.3, Supervisor 2026.12.4, physical AMD64 (ge
 | SSH app started, auto boot, protection enabled | PASS |
 | Connector protection enabled and security rating 7/8 | PASS |
 | Watchdog enabled; automatic app updates disabled | Observed configuration |
-| Full HAOS reboot specifically on 0.2.2 | Not repeated (validated on 0.2.1) |
+| Full HAOS reboot specifically on 0.2.2 | PASS — autonomous reconnection under same name and identity, token empty, live MCP commands work |
 | Fresh enrollment using default HAOS or custom name on real HAOS 0.2.2 | Pending |
 | Physical HAOS ARM64 and 48-hour stability test | Pending |
 
-The configured first-enrollment name was HAOS while the existing custom cloud display name remained unchanged. Startup logs confirmed `Reusing enrolled identity (no token)` and `tunnel up`. A fresh live session ran read-only SSH/MCP diagnostics successfully. No credentials, permissions or app settings were changed during verification. The watchdog was observed enabled, unlike the historical 0.2.1 test. Automatic-start configuration retention is verified; a new full host reboot was not performed. Private network information, names and identifiers are omitted.
+The configured first-enrollment name was HAOS while the existing custom cloud display name remained unchanged. Startup logs confirmed `Reusing enrolled identity (no token)` and `tunnel up`. A fresh live session ran read-only SSH/MCP diagnostics successfully. No credentials, permissions or app settings were changed during verification. The watchdog was observed enabled, unlike the historical 0.2.1 test. Automatic-start configuration retention was verified during the update. A subsequent full host reboot changed the boot timestamp; the connector went offline and returned online without manual startup after 49 seconds of observed disconnection. The same custom name and identifier were retained, token remained empty, the SSH app started automatically, protection remained enabled, and a fresh SSH/MCP command returned exit code 0. Logs confirmed `Reusing enrolled identity (no token)` and `tunnel up`. Private network information, names and identifiers are omitted.
 
 ## 0.2.1 — real HAOS AMD64 validation (2026-12-26)
 

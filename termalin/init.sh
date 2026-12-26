@@ -14,7 +14,7 @@ if [ ! -r "$OPTIONS" ]; then
 fi
 
 enabled=$(jq -er '.enabled | if type == "boolean" then tostring else error("invalid enabled") end' "$OPTIONS")
-echo '=== Termalin Connector for Home Assistant 0.2.2 ==='
+echo '=== Termalin Connector for Home Assistant 0.2.3 ==='
 if [ "$enabled" != true ]; then
     echo '[OK] Connector disabled. Enable it in the app configuration to start.'
     exit 0
