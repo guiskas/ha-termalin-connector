@@ -2,7 +2,25 @@
 
 ## 0.2.3 — branding and documentation
 
-The release retains the 0.2.2 enrollment and connection behavior and agent 0.2.13. The approved artwork is exported to transparent 128 × 128 and 250 × 100 PNG assets. CI validates artwork dimensions and continues the native AMD64/ARM64 checks. A successful installation or upgrade of 0.2.3 on physical HAOS is not yet asserted.
+The release retains the 0.2.2 enrollment and connection behavior and agent 0.2.13. The approved artwork is exported to transparent 128 × 128 and 250 × 100 PNG assets. CI validates artwork dimensions and continues the native AMD64/ARM64 checks. Physical AMD64 HAOS validation (26 December 2026): **PASS** for the already installed public 0.2.3 app on HAOS 18.4, Core 2026.12.3, Supervisor 2026.12.4, agent 0.2.13 and Advanced SSH & Web Terminal 24.2.1. Native CI also passed [AMD64 and ARM64](https://github.com/guiskas/ha-termalin-connector/actions/runs/51986953974).
+
+| Check | Result |
+| --- | --- |
+| App 0.2.3 started, same existing cloud name and identity, token empty | PASS |
+| Live SSH/MCP commands, Supervisor read access | PASS — exit code 0 |
+| Full HAOS reboot authorized by owner; host boot timestamp changed | PASS |
+| Automatic start of Connector and SSH app, both protected | PASS |
+| Reconnection under same identity and name, no manual start or re-enrollment | PASS |
+| Watchdog enabled, automatic updates disabled, security rating 7/8 | Observed |
+| HAOS state returned to running | PASS |
+
+Observed on 26 December: 68 seconds from successful reboot request to agent reconnect, approximately 55 seconds from the first observed offline state to reconnect (sampling-based, not precise downtime). Startup logs showed `Reusing enrolled identity (no token)`, UID 10001 and `tunnel up`. Existing SSH configuration was reused; fresh enrollment and fresh SSH discovery were not repeated. The new artwork's appearance in the physical HA UI was not visually verified.
+
+### HAOS-023-STABILITY-001 — 48-hour observation
+
+**In progress; no final result yet.** Started after HAOS returned to running on 26 December 2026 at 20:22 CET; 48 hourly read-only checks scheduled, final check 28 December at 20:22 CET. Baseline: CPU 0%, memory 7.06 MiB. Additional initial observation at 20:25 CET: CPU 0%, memory 6.82 MiB, same boot marker/name/identity, one agent start/identity reuse/tunnel up, no tunnel down or wrapper errors in the retained post-reboot logs. This extra observation is not one of the 48 scheduled checks. The final report will give actual valid sample count, observed incidents and limitations; hourly sampling cannot demonstrate continuous availability. No private identifiers, network addresses, credentials or raw logs are published.
+
+Physical ARM64 HAOS, fresh real enrollment with the customizable name, visual confirmation of the installed artwork and final stability assessment remain pending.
 
 ## 0.2.2 — connector display name
 
