@@ -21,7 +21,9 @@ Unofficial community app for Home Assistant OS. It wraps the official Termalin C
 
 ## Connector display name
 
-From 0.2.2, new enrollments use HAOS by default instead of the container hostname. A custom name can contain spaces and Unicode. It is passed to the official agent as `TERMALIN_NAME` at first enrollment. This does not change the app slug, container hostname or saved identity. For an already enrolled connector the field is ignored; the app never edits the saved agent configuration or re-enrolls to rename it. Manage the existing display name in the Termalin account if that option is available.
+From 0.2.2, new enrollments use HAOS by default instead of the container hostname. A custom name can contain spaces and Unicode. It is passed to the official agent as `TERMALIN_NAME` at first enrollment. This does not change the app slug, container hostname or saved identity. For an already enrolled connector the field is ignored; the app never edits the saved agent configuration or re-enrolls to rename it.
+
+To rename an existing connector, open your Termalin account → Servers → select the existing Connector → Settings → Name → Save. Change only the name, not the login user, credentials or access policy. This procedure was verified on an enrolled 0.2.1 HAOS AMD64 connector: the identifier and MCP access remained unchanged, with no restart or re-enrollment. No new token is required.
 
 ## Automatic detection
 

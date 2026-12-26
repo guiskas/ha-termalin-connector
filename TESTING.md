@@ -2,7 +2,9 @@
 
 ## 0.2.2 — connector display name
 
-The native CI suite checks the default name HAOS, explicitly configured and empty names, a custom Unicode name with spaces, invalid controls and length, and unchanged persisted identity even when a different enrollment name is configured. Name changes are supplied only during first enrollment via TERMALIN_NAME; no automatic renaming or cloud re-enrollment is attempted. Real HAOS update and cloud registration with 0.2.2 remain pending. See the [CI workflow](https://github.com/guiskas/ha-termalin-connector/actions/workflows/ci.yml).
+The native CI suite checks the default name HAOS, explicitly configured and empty names, a custom Unicode name with spaces, invalid controls and length, and unchanged persisted identity even when a different enrollment name is configured. Name changes are supplied only during first enrollment via TERMALIN_NAME; no automatic renaming or cloud re-enrollment is attempted. [CI run](https://github.com/guiskas/ha-termalin-connector/actions/runs/51875263857): both AMD64 and ARM64 native jobs passed, with 59 passing check messages each. Real HAOS update and cloud registration with 0.2.2 remain pending.
+
+Existing connector rename (real HAOS AMD64, 0.2.1): PASS. Changed only the display name in the Termalin account's Connector settings; the server remained online with the same identifier, unchanged access policy and empty token. A fresh MCP command succeeded; no new enrollment or restart was needed. Private display names and identifiers are omitted.
 
 ## 0.2.1 — real HAOS AMD64 validation (2026-12-26)
 
