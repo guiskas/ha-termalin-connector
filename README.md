@@ -10,6 +10,8 @@ An unofficial, community-maintained Home Assistant OS app that runs the official
 
 Version 0.2.2 adds a configurable connector display name (default HAOS) for new registrations. An in-place update from 0.2.1 on physical AMD64 HAOS passed: the existing custom display name, connector identity, empty token and automatic startup setting were preserved; the outbound tunnel and live SSH/MCP commands worked after the update. Protection remained enabled. Both [0.2.2 native CI jobs](https://github.com/guiskas/ha-termalin-connector/actions/runs/51875263857) passed with 59 check messages each. A full HAOS reboot was also tested on 0.2.2: the same identity and name reconnected automatically without a token or manual app start (49 seconds observed offline); live SSH/MCP commands succeeded. Fresh cloud registration with 0.2.2 and physical ARM64 HAOS remain pending.
 
+Version 0.2.3 has now been validated on physical AMD64 HAOS: existing name and identity, empty token, protected SSH/MCP access and autonomous reconnection after a full reboot were confirmed. The observed offline interval was approximately 55 seconds. [Native AMD64/ARM64 CI](https://github.com/guiskas/ha-termalin-connector/actions/runs/51986953974) passed. The 48-hour read-only observation is in progress; physical ARM64 HAOS and fresh enrollment remain pending. See [validation details](TESTING.md).
+
 ## Install
 
 **Important: clear the one-time enrollment token after successful registration, restart the app and confirm that the same identity reconnects.** Keep the token and persistent identity private.
