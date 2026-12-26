@@ -8,7 +8,7 @@ An unofficial Home Assistant OS app that runs the official Termalin Connector as
 
 **Experimental 0.2.2, AMD64 and ARM64 (Home Assistant `aarch64`).** This is an independent community project, not affiliated with or supported by Termalin or Home Assistant. The public 0.2.1 app has passed installation from GitHub, automatic SSH discovery, real cloud enrollment, SSH/MCP commands, and reconnection with the same identity after clearing the token on AMD64 HAOS 18.4. The opt-in start-on-boot setting was also validated with a full HAOS reboot: the same identity reconnected automatically without a token or manual app start. Both native AMD64 and ARM64 CI jobs passed [the 0.2.1 workflow](https://github.com/guiskas/ha-termalin-connector/actions/runs/51860528785) with 47 passing check messages each. Real HAOS ARM64 installation and enrollment remain unverified. See [test status](TESTING.md).
 
-Version 0.2.2 adds a configurable connector display name (default HAOS) for new registrations. Existing identities are preserved and are not automatically renamed; the live validation above refers to 0.2.1.
+Version 0.2.2 adds a configurable connector display name (default HAOS) for new registrations. An in-place update from 0.2.1 on physical AMD64 HAOS passed: the existing custom display name, connector identity, empty token and automatic startup setting were preserved; the outbound tunnel and live SSH/MCP commands worked after the update. Protection remained enabled. Both [0.2.2 native CI jobs](https://github.com/guiskas/ha-termalin-connector/actions/runs/51875263857) passed with 59 check messages each. The full host reboot was tested on 0.2.1, not repeated on 0.2.2. Fresh cloud registration with 0.2.2 and physical ARM64 HAOS remain pending.
 
 ## Install
 
