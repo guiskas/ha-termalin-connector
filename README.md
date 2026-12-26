@@ -34,6 +34,10 @@ Run `sh tests/test_helpers.sh` from the repository root. CI performs shell and t
 
 Created by [guiskas](https://github.com/guiskas). Independent community project.
 
+### AI-assisted development
+
+This add-on was developed with the assistance of OpenAI's ChatGPT, including implementation, documentation, test preparation and troubleshooting. The project is directed and maintained by its human creator, and the published code and test results are subject to review and verification. AI assistance is not a guarantee of correctness or security.
+
 ## Upstream and licensing
 
 The wrapper and documentation are MIT-licensed. The Dockerfile uses the upstream Termalin image as a build input; this repository does not include or relicense its proprietary agent binary. See the [official Connector documentation](https://termal.in/connector-docker/) and [upstream repository](https://github.com/termalinapp/termalin) for its terms and usage. Home Assistant documentation: https://contributors.home-assistant.io/apps/first-app/.
