@@ -37,9 +37,10 @@ El código de estas medidas puede revisarse en [config.yaml](../termalin/config.
 | Registro real, detección SSH y conexión MCP en HAOS AMD64 físico (0.2.1) | Superada. |
 | Actualización 0.2.1 → 0.2.2 y conservación de nombre, identidad y token vacío | Superada en HAOS AMD64 físico. |
 | Reinicio completo de HAOS 0.2.2 y reconexión automática | Superada: misma identidad y nombre, sin token ni intervención manual; 49 segundos de desconexión observada en esa prueba. |
-| Instalación/actualización 0.2.3 en HAOS físico | Pendiente de validación explícita. |
+| 0.2.3 instalada en HAOS AMD64 físico y reinicio completo | Superada: mismo nombre e identidad, token vacío, SSH/MCP y protección activa; aproximadamente 55 segundos de desconexión observada. |
 | Instalación, registro y conexión en HAOS ARM64 físico | Pendiente. |
-| Registro nuevo real con nombre de 0.2.2 y estabilidad prolongada | Pendientes. |
+| Registro nuevo real con nombre configurable | Pendiente. |
+| Estabilidad durante 48 horas (0.2.3) | En curso; sin resultado final. Muestreo horario, no vigilancia continua. |
 
 Los resultados no constituyen una certificación. Consulta el [registro completo](../TESTING.md) para el alcance exacto de cada prueba; los identificadores y datos privados de la instalación no se publican.
 
@@ -82,9 +83,10 @@ The controls can be reviewed in [config.yaml](../termalin/config.yaml), [init.sh
 | Real enrollment, SSH discovery and MCP access on physical AMD64 HAOS (0.2.1) | Passed. |
 | 0.2.1 → 0.2.2 update retaining name, identity and empty token | Passed on physical AMD64 HAOS. |
 | Full HAOS reboot with 0.2.2 and automatic reconnection | Passed: same name and identity without token or manual intervention; 49 seconds of observed downtime in that test. |
-| 0.2.3 installation/update on physical HAOS | Explicit validation pending. |
+| Installed 0.2.3 on physical AMD64 HAOS and full reboot | Passed: same name and identity, empty token, SSH/MCP and protection enabled; approximately 55 seconds observed offline. |
 | Physical ARM64 HAOS installation, enrollment and connection | Pending. |
-| Fresh real enrollment with 0.2.2 name and extended stability | Pending. |
+| Fresh real enrollment with configurable name | Pending. |
+| 48-hour stability observation (0.2.3) | In progress; no final result. Hourly sampling, not continuous monitoring. |
 
 These results are not a certification. See the [complete test record](../TESTING.md) for scope; private installation data and identifiers are not published.
 
