@@ -21,3 +21,7 @@ La identidad y las copias de seguridad pueden contener información sensible. No
 El agente está fijado a Termalin Connector 0.2.13 mediante un digest de imagen multi-arquitectura revisado. Las nuevas versiones del agente llegarán cuando el proyecto comunitario publique una actualización del complemento y la instales (o actives la actualización automática de aplicaciones en Home Assistant). El agente no se actualiza por separado dentro del contenedor.
 
 Consulta la [documentación completa](termalin/DOCS.md) y el [estado de las pruebas](TESTING.md). Proyecto independiente creado por [guiskas](https://github.com/guiskas).
+
+## Desarrollo asistido por inteligencia artificial
+
+Este complemento se ha desarrollado con la ayuda de ChatGPT, de OpenAI, en la implementación, la documentación, la preparación de pruebas y la resolución de problemas. El proyecto está dirigido y mantenido por su creador humano, y el código publicado y los resultados de las pruebas se someten a revisión y verificación. El uso de IA no garantiza la corrección ni la seguridad del software.
