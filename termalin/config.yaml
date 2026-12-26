@@ -1,5 +1,5 @@
 name: Termalin Connector for Home Assistant
-version: "0.2.1"
+version: "0.2.2"
 slug: termalin_connector
 description: Unofficial Termalin Connector for Home Assistant OS
 url: https://github.com/guiskas/ha-termalin-connector
@@ -15,12 +15,14 @@ hassio_role: default
 options:
   enabled: false
   token: ""
+  connector_name: HAOS
   ssh_mode: auto
   target: ""
   ssh_user: ""
 schema:
   enabled: bool
   token: password?
+  connector_name: str?
   ssh_mode: list(auto|manual)
   target: str?
   ssh_user: str?

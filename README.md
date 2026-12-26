@@ -6,7 +6,9 @@
 
 An unofficial Home Assistant OS app that runs the official Termalin Connector as a non-root process, using persistent app data. A protected SSH app provides optional terminal/MCP access to Home Assistant; the Connector itself publishes no inbound port.
 
-**Experimental 0.2.1, AMD64 and ARM64 (Home Assistant `aarch64`).** This is an independent community project, not affiliated with or supported by Termalin or Home Assistant. The public 0.2.1 app has passed installation from GitHub, automatic SSH discovery, real cloud enrollment, SSH/MCP commands, and reconnection with the same identity after clearing the token on AMD64 HAOS 18.4. The opt-in start-on-boot setting was also validated with a full HAOS reboot: the same identity reconnected automatically without a token or manual app start. Both native AMD64 and ARM64 CI jobs passed [the 0.2.1 workflow](https://github.com/guiskas/ha-termalin-connector/actions/runs/51860528785) with 47 passing check messages each. Real HAOS ARM64 installation and enrollment remain unverified. See [test status](TESTING.md).
+**Experimental 0.2.2, AMD64 and ARM64 (Home Assistant `aarch64`).** This is an independent community project, not affiliated with or supported by Termalin or Home Assistant. The public 0.2.1 app has passed installation from GitHub, automatic SSH discovery, real cloud enrollment, SSH/MCP commands, and reconnection with the same identity after clearing the token on AMD64 HAOS 18.4. The opt-in start-on-boot setting was also validated with a full HAOS reboot: the same identity reconnected automatically without a token or manual app start. Both native AMD64 and ARM64 CI jobs passed [the 0.2.1 workflow](https://github.com/guiskas/ha-termalin-connector/actions/runs/51860528785) with 47 passing check messages each. Real HAOS ARM64 installation and enrollment remain unverified. See [test status](TESTING.md).
+
+Version 0.2.2 adds a configurable connector display name (default HAOS) for new registrations. Existing identities are preserved and are not automatically renamed; the live validation above refers to 0.2.1.
 
 ## Install
 

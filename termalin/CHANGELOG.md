@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.2 — experimental
+
+- Default to HAOS for new Termalin connector registrations; allow a custom display name.
+- Pass the name to the official agent through TERMALIN_NAME only on first enrollment.
+- Preserve existing identity and ignore enrollment-only name changes for registered connectors.
+- Validate names before enrollment and test default, custom, invalid and persisted-identity cases on AMD64 and ARM64.
+
 ## 0.2.1 — experimental
 
 - Detect the official Terminal & SSH and Advanced SSH & Web Terminal apps and their configured ports using the Supervisor default API role.

@@ -2,6 +2,8 @@
 
 Aplicación comunitaria no oficial para ejecutar Termalin Connector en Home Assistant OS. Ha superado las compilaciones nativas y las pruebas Docker sin conexión en AMD64 y ARM64 (`aarch64`), sin publicar puertos ni necesitar acceso a Docker desde el complemento. La versión pública 0.2.1 ha superado la instalación desde GitHub, detección SSH automática, registro real en Termalin, ejecución de comandos mediante MCP y reconexión con la misma identidad tras borrar el token en HAOS AMD64 18.4. También se ha validado el inicio automático opcional mediante un reinicio completo de HAOS: la misma identidad se reconectó sin token ni inicio manual. La ejecución real en HAOS ARM64 sigue pendiente. Consulta [GitHub Actions (0.2.1)](https://github.com/guiskas/ha-termalin-connector/actions/runs/51860528785).
 
+La versión 0.2.2 añade un nombre visible configurable para los nuevos registros en Termalin (HAOS por defecto). Los conectores ya registrados conservan su identidad y no se renombran automáticamente.
+
 ## Instalación
 
 Añade `https://github.com/guiskas/ha-termalin-connector` en **Ajustes → Aplicaciones → Instalar aplicación → Repositorios**. Instala Termalin Connector for Home Assistant y consulta la pestaña Documentación.

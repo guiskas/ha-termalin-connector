@@ -1,5 +1,9 @@
 # Validation status — 2026-12-26
 
+## 0.2.2 — connector display name
+
+The native CI suite checks the default name HAOS, explicitly configured and empty names, a custom Unicode name with spaces, invalid controls and length, and unchanged persisted identity even when a different enrollment name is configured. Name changes are supplied only during first enrollment via TERMALIN_NAME; no automatic renaming or cloud re-enrollment is attempted. Real HAOS update and cloud registration with 0.2.2 remain pending. See the [CI workflow](https://github.com/guiskas/ha-termalin-connector/actions/workflows/ci.yml).
+
 ## 0.2.1 — real HAOS AMD64 validation (2026-12-26)
 
 Environment: physical HAOS AMD64 (`generic-x86-64`), HAOS 18.4, Core 2026.12.3, Supervisor 2026.12.4, Advanced SSH & Web Terminal 24.2.1, Termalin Agent 0.2.13. Public repository installation, not the local prototype. Network addresses, identity values, tokens, CA lines and private logs are deliberately omitted.

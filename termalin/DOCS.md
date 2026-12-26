@@ -8,6 +8,7 @@ Unofficial community app for Home Assistant OS. It wraps the official Termalin C
 | --- | --- |
 | `enabled` | Explicitly start the connector; false by default. |
 | `token` | One-time enrollment token or the exact `https://termal.in/i/<token>` install URL. |
+| `connector_name` | Display name in Termalin for new enrollments (default `HAOS`). Up to 80 characters without control characters; surrounding spaces are trimmed. Empty uses HAOS. |
 | `ssh_mode` | `auto` (default) detects a supported, running SSH app; `manual` requires a target. |
 | `target` | Leave blank for auto detection, or enter a reachable SSH host or host:port (port 22 if omitted). A nonempty target always overrides discovery to preserve 0.2.0 configurations. |
 | `ssh_user` | Exact login user configured on the target SSH server. Enter it manually. |
@@ -17,6 +18,10 @@ Unofficial community app for Home Assistant OS. It wraps the official Termalin C
 3. Check the log for enrollment and `tunnel up`. For SSH, add the **single** `cert-authority,principals=...` line printed by the connector to the target SSH app's authorized keys without removing existing keys. Use the actual SSH login username. Do not configure a global host CA or publish port 22 to the internet.
 4. Configure the minimum access policy in Termalin, ideally an allowlist of diagnostic commands; only then authorize SSH access. The SSH app may grant substantial access to HA configuration and Supervisor even while protection is enabled.
 5. Clear the enrollment token in the app configuration after successful registration and restart the connector. Confirm the same connector identity returns online. Start on boot is opt-in.
+
+## Connector display name
+
+From 0.2.2, new enrollments use HAOS by default instead of the container hostname. A custom name can contain spaces and Unicode. It is passed to the official agent as `TERMALIN_NAME` at first enrollment. This does not change the app slug, container hostname or saved identity. For an already enrolled connector the field is ignored; the app never edits the saved agent configuration or re-enrolls to rename it. Manage the existing display name in the Termalin account if that option is available.
 
 ## Automatic detection
 

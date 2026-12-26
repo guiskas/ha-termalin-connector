@@ -88,12 +88,14 @@ if [ -f "$HOME/termalin-agent/config.json" ]; then
   test -z "${TERMALIN_TOKEN+x}"
   test -z "${TERMALIN_TARGET+x}"
   test -z "${TERMALIN_USER+x}"
+  test -z "${TERMALIN_NAME+x}"
   test -r "$HOME/termalin-agent/config.json"
   echo 'PASS: persisted identity started without enrollment variables'
 else
   test "$TERMALIN_TOKEN" = synthetic_token
   test "$TERMALIN_TARGET" = "${EXPECT_TARGET:-test.invalid:22}"
   test "$TERMALIN_USER" = tester
+  test "$TERMALIN_NAME" = "${EXPECT_NAME:-HAOS}"
   echo 'PASS: normalized token and target passed to non-root agent'
 fi
 MOCK
@@ -101,6 +103,16 @@ chmod 755 /usr/local/bin/termalin-agent
 
 printf '%s\n' '{"enabled":true,"token":"https://termal.in/i/synthetic_token","target":"test.invalid:22","ssh_user":"tester"}' > /data/options.json
 sh "$init"
+echo 'PASS: missing name uses HAOS default'
+printf '%s\n' '{"enabled":true,"token":"synthetic_token","connector_name":"HAOS","target":"test.invalid:22","ssh_user":"tester"}' > /data/options.json
+sh "$init"
+echo 'PASS: explicit HAOS name'
+printf '%s\n' '{"enabled":true,"token":"synthetic_token","connector_name":"","target":"test.invalid:22","ssh_user":"tester"}' > /data/options.json
+sh "$init"
+echo 'PASS: empty name falls back to HAOS'
+printf '%s\n' '{"enabled":true,"token":"synthetic_token","connector_name":"  HAOS Salón  ","target":"test.invalid:22","ssh_user":"tester"}' > /data/options.json
+EXPECT_NAME='HAOS Salón' sh "$init"
+echo 'PASS: custom Unicode name with spaces passed to agent'
 printf '%s\n' '{"enabled":true,"token":"synthetic_token","ssh_mode":"auto","target":"test.invalid","ssh_user":"tester"}' > /data/options.json
 sh "$init"
 echo 'PASS: explicit legacy target takes priority and defaults to port 22'
@@ -134,14 +146,25 @@ printf '%s\n' '{"enabled":true,"token":"synthetic_token","ssh_mode":"manual","ta
 reject_start advanced 'Manual mode requires an SSH target'
 printf '%s\n' '{"enabled":true,"token":"synthetic_token","ssh_mode":"manual","target":"http://test.invalid:22","ssh_user":"tester"}' > /data/options.json
 reject_start advanced 'Invalid SSH target'
+printf '%s\n' '{"enabled":true,"token":"synthetic_token","connector_name":"bad\nname","target":"test.invalid:22","ssh_user":"tester"}' > /data/options.json
+reject_start advanced 'Invalid connector name'
+printf '%s\n' '{"enabled":true,"token":"synthetic_token","connector_name":"bad\u0000name","target":"test.invalid:22","ssh_user":"tester"}' > /data/options.json
+reject_start advanced 'Invalid connector name'
+printf '%s\n' '{"enabled":true,"token":"synthetic_token","connector_name":42,"target":"test.invalid:22","ssh_user":"tester"}' > /data/options.json
+reject_start advanced 'Invalid connector name'
+jq -n '{enabled:true,token:"synthetic_token",connector_name:("x"*81),target:"test.invalid:22",ssh_user:"tester"}' > /data/options.json
+reject_start advanced 'Invalid connector name'
 
 mkdir -p "$(dirname "$state")"
 printf '%s\n' '{}' > "$state"
 chown 10001:10001 "$(dirname "$state")" "$state"
 chmod 700 "$(dirname "$state")"
 chmod 600 "$state"
-printf '%s\n' '{"enabled":true,"token":""}' > /data/options.json
-TERMALIN_TOKEN=should_not_be_used TERMALIN_TARGET=should_not_be_used TERMALIN_USER=should_not_be_used sh "$init"
+printf '%s\n' '{"enabled":true,"token":"","connector_name":"New display name"}' > /data/options.json
+identity_before=$(sha256sum "$state")
+TERMALIN_TOKEN=should_not_be_used TERMALIN_TARGET=should_not_be_used TERMALIN_USER=should_not_be_used TERMALIN_NAME=should_not_be_used sh "$init"
+test "$identity_before" = "$(sha256sum "$state")"
+echo 'PASS: configured name change preserves existing identity file and omits enrollment variables'
 
 chmod 000 "$state"
 if sh "$init"; then echo 'FAIL: unreadable identity was accepted'; exit 1; fi

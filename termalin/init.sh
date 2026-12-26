@@ -14,7 +14,7 @@ if [ ! -r "$OPTIONS" ]; then
 fi
 
 enabled=$(jq -er '.enabled | if type == "boolean" then tostring else error("invalid enabled") end' "$OPTIONS")
-echo '=== Termalin Connector for Home Assistant 0.2.1 ==='
+echo '=== Termalin Connector for Home Assistant 0.2.2 ==='
 if [ "$enabled" != true ]; then
     echo '[OK] Connector disabled. Enable it in the app configuration to start.'
     exit 0
@@ -44,9 +44,25 @@ if [ -e "$STATE" ]; then
     fi
     # Enrollment settings are one-time inputs. The official agent loads its
     # identity and destination from its own persistent configuration.
-    unset TERMALIN_TOKEN TERMALIN_TARGET TERMALIN_USER
+    unset TERMALIN_TOKEN TERMALIN_TARGET TERMALIN_USER TERMALIN_NAME
     echo '[OK] Reusing enrolled identity (no token).'
 else
+    # A display name is an enrollment input, not a local identity or hostname.
+    # Validate in jq before shell substitution (which cannot represent NUL).
+    if ! connector_name=$(jq -er '
+        .connector_name |
+        if . == null then "HAOS"
+        elif type != "string" then error("invalid connector name type")
+        elif (explode | any(. < 32 or (. >= 127 and . <= 159))) then error("invalid connector name characters")
+        else gsub("^ +| +$"; "") |
+            if length == 0 then "HAOS"
+            elif length > 80 then error("connector name too long")
+            else . end
+        end
+    ' "$OPTIONS" 2>/dev/null); then
+        echo '[ERROR] Invalid connector name. Use up to 80 characters without control characters.'
+        exit 1
+    fi
     raw=$(jq -er '.token // "" | if type == "string" then . else error("invalid token type") end' "$OPTIONS")
     if ! token=$(normalize_token "$raw"); then
         echo '[ERROR] Invalid token or official enrollment URL format.'
@@ -82,7 +98,7 @@ else
         exit 1
     fi
     # The upstream agent receives the token through its environment, not argv.
-    export TERMALIN_TOKEN="$token" TERMALIN_TARGET="$ssh_target" TERMALIN_USER="$user"
+    export TERMALIN_TOKEN="$token" TERMALIN_TARGET="$ssh_target" TERMALIN_USER="$user" TERMALIN_NAME="$connector_name"
     unset token
     echo '[INFO] Starting enrollment with the official agent.'
 fi

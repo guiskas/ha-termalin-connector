@@ -5,6 +5,9 @@ configuration:
   token:
     name: Enrollment token or URL
     description: One-time Termalin enrollment token or official install URL. Clear it after enrollment; never share it.
+  connector_name:
+    name: Connector name in Termalin
+    description: Display name for the first enrollment. Defaults to HAOS if empty. Changing this does not rename an already enrolled connector.
   target:
     name: SSH target
     description: Leave empty for auto detection, or enter host or host:port (default port 22). Used only during first enrollment.
