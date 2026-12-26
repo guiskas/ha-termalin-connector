@@ -1,6 +1,6 @@
 # Termalin Connector for Home Assistant
 
-[Español](README.es.md)
+[Español](README.es.md) · [Project wiki / Wiki del proyecto](wiki/README.md)
 
 [![Validate connector app](https://github.com/guiskas/ha-termalin-connector/actions/workflows/ci.yml/badge.svg)](https://github.com/guiskas/ha-termalin-connector/actions/workflows/ci.yml)
 
