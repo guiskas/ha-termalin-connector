@@ -42,6 +42,24 @@ Physical ARM64 HAOS, fresh real enrollment with the customizable name and visual
 
 **Documentation complete; implementation and new tests pending.** Reviewed the current 0.2.3 wrapper, configuration and CI against the limited 48-hour evidence above. The published version remains 0.2.3 experimental. The [bilingual observability plan](wiki/Observability.md) defines a proposed external read-only observer, bounded private evidence retention, explicit unknown/failure handling, and seven acceptance tests (OBS-001–007). A possible 0.2.4 wrapper change is a later, conditional design; it does not assert live tunnel state. No HAOS change, new test run, release or continuous-availability claim is made in this phase.
 
+### HAOS-024-OBS-001 — offline observer prototype (laboratory branch)
+
+**PASS in synthetic Linux x86_64 laboratory, 25/25 unit tests and separate CLI smoke.** Python 3.12.16; standard library only. Source and reproducible commands: [lab/observer](lab/observer/README.md). No connection to HAOS or Termalin; no real scheduler, remote adapter, service installation, wrapper change, release or continuous-availability claim.
+
+| Acceptance group | Result |
+| --- | --- |
+| OBS-001 — scheduled slots, baseline/extra, retries | PASS (4 tests): 48/48 synthetic slots plus two separate initial records; first attempt retained, future/late rejected, baseline required for full pass |
+| OBS-002 — technical outcomes | PASS (4): PASS/FAIL/UNREACHABLE/PARTIAL/MISSING, command vs connection timeout, complete/partial metrics, separate log error |
+| OBS-003 — format and privacy | PASS (4): allowlist, invalid/unknown values, duplicate keys/nonfinite JSON, CLI errors and oversized input |
+| OBS-004 — journal durability and bounded retention | PASS (11): mode and restart, age/count/size pruning, concurrent writers, mocked ENOSPC and post-replace fsync error, temporary recovery, corruption/clock rollback and symlink protection |
+| OBS-005 — log availability and overlapping windows | PASS (2): empty/error/not_checked null event counts, no global event aggregation, out-of-order samples |
+| OBS-006 — wrapper regression | Not exercised here; wrapper unchanged |
+| OBS-007 — authorized physical pilot | Pending; no live deployment |
+
+CLI smoke exercised init, ingest baseline, ingest slot, duplicate, summary and export. The 48-slot isolated synthetic success case retained 50 records (48 slots + 2 initial); a separate mixed case retained 7/48, with 1 PASS, 1 FAIL, 2 UNREACHABLE, 3 PARTIAL and 41 MISSING. Neither is a real 48-hour observation. Simulated disk errors are not physical power-loss testing.
+
+Design decisions: strict within-hour timestamps, first recorded attempt preserved, fixed 0.2.3 AMD64 reference profile, optional agent version, null unknown counts, private journal 0700/0600 with lock/atomic replace and bounded committed bytes. Retention pruning happens on access; no idle background expiry without a future authorized scheduler. The journal trusts typed values and private-baseline comparisons from its future adapter; it has no actual remote transport and does not infer a live tunnel. No publication to main or app version change in this phase.
+
 ## 0.2.2 — connector display name
 
 The native CI suite checks the default name HAOS, explicitly configured and empty names, a custom Unicode name with spaces, invalid controls and length, and unchanged persisted identity even when a different enrollment name is configured. Name changes are supplied only during first enrollment via TERMALIN_NAME; no automatic renaming or cloud re-enrollment is attempted. [CI run](https://github.com/guiskas/ha-termalin-connector/actions/runs/51875263857): both AMD64 and ARM64 native jobs passed, with 59 passing check messages each. The in-place update was validated on physical HAOS AMD64; fresh cloud registration with 0.2.2 remains pending.
