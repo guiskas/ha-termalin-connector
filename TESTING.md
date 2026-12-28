@@ -1,4 +1,4 @@
-# Validation status — 2026-12-26
+# Validation status — 2026-12-28
 
 ## 0.2.3 — branding and documentation
 
@@ -16,11 +16,27 @@ The release retains the 0.2.2 enrollment and connection behavior and agent 0.2.1
 
 Observed on 26 December: 68 seconds from successful reboot request to agent reconnect, approximately 55 seconds from the first observed offline state to reconnect (sampling-based, not precise downtime). Startup logs showed `Reusing enrolled identity (no token)`, UID 10001 and `tunnel up`. Existing SSH configuration was reused; fresh enrollment and fresh SSH discovery were not repeated. The new artwork's appearance in the physical HA UI was not visually verified.
 
-### HAOS-023-STABILITY-001 — 48-hour observation
+### HAOS-023-STABILITY-001 — 48-hour observation (closed 2026-12-28)
 
-**In progress; no final result yet.** Started after HAOS returned to running on 26 December 2026 at 20:22 CET; 48 hourly read-only checks scheduled, final check 28 December at 20:22 CET. Baseline: CPU 0%, memory 7.06 MiB. Additional initial observation at 20:25 CET: CPU 0%, memory 6.82 MiB, same boot marker/name/identity, one agent start/identity reuse/tunnel up, no tunnel down or wrapper errors in the retained post-reboot logs. This extra observation is not one of the 48 scheduled checks. The final report will give actual valid sample count, observed incidents and limitations; hourly sampling cannot demonstrate continuous availability. No private identifiers, network addresses, credentials or raw logs are published.
+**Final observed control: PASS; overall evidence: partial.** Observation window: 26 December 2026 20:22 to 28 December 2026 20:22 CET. There were 48 scheduled hourly read-only checks, from 26 December 21:22 to 28 December 20:22. The final control actually sampled at 20:28:00 CET and completed at 20:28:34 CET. The schedule finished.
 
-Physical ARM64 HAOS, fresh real enrollment with the customizable name, visual confirmation of the installed artwork and final stability assessment remain pending.
+| Evidence | Result |
+| --- | --- |
+| Hourly execution records available for review | 25/48 (52.08%), all recorded completed, 27 December 20:22 to 28 December 20:22 CET; earlier 23 records not returned |
+| Individual full technical result available for direct review | Final control only: 1/48 (2.08%); successful SSH read, exit code 0 |
+| Summary of all controls | Closing report reports 48/48 operational successes, no confirmed outages or unexpected HAOS reboots; not independently auditable from the limited history |
+| Selected numerical observations | Eight hourly RAM points reported in the closing summary (checks 5, 10, 23, 30, 35, 40, 45, 48); not complete individual technical records |
+| Baseline and extra initial sample (not hourly checks) | 26 December 20:21:49 and 20:25:16 CET, CPU 0% each; RAM 7,401,472 and 7,155,712 bytes (7.06 and 6.82 MiB) |
+| Host and connector at final control | HAOS 18.4/Core 2026.12.3/Supervisor 2026.12.4, AMD64, running; Connector 0.2.3 started, enabled, auto boot, watchdog and protection enabled, rating 7/8; token empty (boolean only), automatic updates disabled |
+| Identity and host boot marker | Same name, identity and boot timestamp as baseline at final control |
+| SSH app | 24.2.1 started, automatic boot, protection enabled |
+| Final resources | CPU 0%, RAM 3,059,712 bytes (2.92 MiB) |
+| Reported observed maxima | CPU 0.09%; RAM 7,421,952 bytes (7.08 MiB), from closing summary, not independently recomputed across all 48 samples |
+| Logs and errors | Initial retained logs showed one agent start, identity reuse and tunnel up, zero tunnel downs or wrapper errors. Closing report says logs available at 3/48 hourly checks, empty from check 4 onward. Final log query returned no lines; agent version, tunnel-event counts and wrapper errors over the full interval cannot be reconfirmed. |
+
+The initial extra observation is not one of the 48 scheduled checks. A completed execution record does not establish a successful technical check. The final live SSH session confirms connectivity at that moment; the unchanged endpoint identity and boot marker are consistent with persistence, but hourly polling and incomplete logs cannot exclude brief outages, connector restarts or errors between samples. No inaccessible checks are reported in the closing summary; their absence cannot be independently established for all 48 checks. No continuous-availability, uptime-percentage or full security-audit claim is made. The final test is operationally successful at the observed endpoint, with incomplete historical evidence for the full interval. No private identifiers, network addresses, credentials or raw logs are published.
+
+Physical ARM64 HAOS, fresh real enrollment with the customizable name and visual confirmation of the installed artwork remain pending.
 
 ## 0.2.2 — connector display name
 
