@@ -2,6 +2,8 @@
 
 **Laboratory only / Solo laboratorio.** This is an external, offline journal prototype, not an installed add-on, scheduler, SSH/MCP adapter, telemetry service or version 0.2.4. No HAOS or Termalin connections are made. It uses Python 3.10+ standard library and local POSIX storage; validated on Linux x86_64 with Python 3.12.16. Windows is not supported by this prototype. ARM64 execution has not been tested.
 
+**OBS-002 follow-up:** the [simulated adapter and manually driven UTC scheduler](SIMULATION.md) have since been added on the derived laboratory branch. The journal itself is unchanged, with no live transport or deployment. Run both test modules for the combined suite.
+
 ## Run tests
 
 From this directory:
