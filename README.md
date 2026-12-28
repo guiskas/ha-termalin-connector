@@ -12,6 +12,8 @@ Version 0.2.2 adds a configurable connector display name (default HAOS) for new 
 
 Version 0.2.3 has now been validated on physical AMD64 HAOS: existing name and identity, empty token, protected SSH/MCP access and autonomous reconnection after a full reboot were confirmed. The observed offline interval was approximately 55 seconds. [Native AMD64/ARM64 CI](https://github.com/guiskas/ha-termalin-connector/actions/runs/51986953974) passed. The 48-hour read-only observation closed on 28 December 2026: the final control passed with the same identity and host boot marker, protected SSH and an empty token. The closing summary reports 48/48 successful operational checks, but only 25 execution records and the final full technical result are directly reviewable; historical log coverage is incomplete. This is not a continuous-availability claim. Physical ARM64 HAOS and fresh enrollment remain pending. See [validation details](TESTING.md).
 
+The [observability plan](wiki/Observability.md#english) proposes a private, bounded record of successful, failed and missing checks for future tests (HAOS-023-STABILITY-002). It is documentation only; no new feature or 0.2.4 release is available yet.
+
 ## Install
 
 **Important: clear the one-time enrollment token after successful registration, restart the app and confirm that the same identity reconnects.** Keep the token and persistent identity private.
