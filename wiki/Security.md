@@ -44,6 +44,8 @@ El código de estas medidas puede revisarse en [config.yaml](../termalin/config.
 
 Los resultados no constituyen una certificación. Consulta el [registro completo](../TESTING.md) para el alcance exacto de cada prueba; los identificadores y datos privados de la instalación no se publican.
 
+El [plan de observabilidad](Observability.md#español) propone registros privados, acotados y sin secretos, con estados desconocidos explícitos. No está implementado en la 0.2.3; no requiere ampliar permisos ni añadir telemetría como parte del diseño.
+
 ### Comunicar una vulnerabilidad
 
 Consulta [SECURITY.md](../SECURITY.md). Informa de forma privada mediante la opción de notificación de vulnerabilidades de GitHub, si está disponible, o contacta con el mantenedor en privado. No incluyas credenciales reales ni configuraciones completas en incidencias públicas. Los problemas del agente o servicio oficial deben comunicarse directamente a Termalin.
@@ -89,6 +91,8 @@ The controls can be reviewed in [config.yaml](../termalin/config.yaml), [init.sh
 | 48-hour stability observation (0.2.3) | Closed 28 December 2026: final control passed, identity, host boot marker and protections retained. Summary reports 48/48 successes; direct review limited to 25 execution records and final technical result. Incomplete logs; not continuous monitoring. |
 
 These results are not a certification. See the [complete test record](../TESTING.md) for scope; private installation data and identifiers are not published.
+
+The [observability plan](Observability.md#english) proposes bounded, private and secret-free records with explicit unknown states. It is not implemented in 0.2.3; the design does not require expanded privileges or added telemetry.
 
 ### Reporting vulnerabilities
 
