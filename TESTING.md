@@ -77,6 +77,23 @@ The adapter consumes typed fixtures, not a wire protocol. Identity, name and boo
 
 Manual ticks only evaluate the current open UTC slot, without backfill or replacement of a committed failure. Scheduler lock serializes cooperating instances; late or clock-regressed observations are discarded. Typed timeout errors are simulated: no enforced timeout, transport, OS-level scheduling or continuous monitoring. No proof of availability or reconstruction of the earlier 0.2.3 observation is claimed. See [simulation and limits](lab/observer/SIMULATION.md).
 
+### HAOS-024-OBS-003 — bounded local fixture integration (2026-12-28)
+
+**PASS in offline laboratory: 78/78 unit tests (53 regression + 25 new).** Linux AMD64, Python 3.12.16; standard library only. Derived branch `lab/haos-024-obs-003`, not merged into main. No access to HAOS, Termalin, SSH or other servers; no real key, timer, service, app/wrapper change or release.
+
+| Group | Result |
+| --- | --- |
+| Strict frame and typed field projection | 5/5 PASS |
+| Local worker timeout, cancellation, output cap, errors and cleanup | 14/14 PASS |
+| Scheduler/journal end-to-end integration | 6/6 PASS |
+| OBS-001 and OBS-002 regression | 53/53 PASS |
+
+Fixed local fixture worker, no arbitrary command/shell or inherited environment, one UTF-8 JSON object at most 64 KiB, duplicate/nonfinite/malformed input rejected. Actual local child deadline, cancel, and reap tested; nonzero worker exit and failed/invalid transport discard successful-looking stale values. Cancellation and local deadline map to PARTIAL, not a confirmed outage. The v1 journal does not store detailed local reason codes. Timeout bounds the worker read/wait loop with up to 0.5 s cleanup wait; not the entire scheduler, OS spawn or kernel stalls. Fixed worker never forks and is not a sandbox or remote cancellation mechanism. Cleanup uncertainty was fault-injected after actual reap.
+
+Full synthetic campaign: 48/48 PASS, 50 records including baseline/extra, real local child executions with an injected UTC clock (not 48 real hours). Mixed scenario: 7/8 due slots retained, 2 PASS, 1 FAIL (synthetic identity change), 1 UNREACHABLE, 3 PARTIAL, 1 MISSING, 40 future. Separate five-run local timings: 150 ms deadline elapsed 153/153/153 ms min/median/max; cancellation 100 ms after spawn elapsed 104/110/123 ms from start. Small local samples only, not a hard bound or HAOS latency.
+
+Key custody and service-manager scheduling are **proposals only**; live authorization, authenticating target and server-side filtering, real cancellation, physical ARM64 and pilot pending. No new evidence of the prior real 0.2.3 observation. See [robustness, reproduction and limits](lab/observer/ROBUSTNESS.md).
+
 ## 0.2.2 — connector display name
 
 The native CI suite checks the default name HAOS, explicitly configured and empty names, a custom Unicode name with spaces, invalid controls and length, and unchanged persisted identity even when a different enrollment name is configured. Name changes are supplied only during first enrollment via TERMALIN_NAME; no automatic renaming or cloud re-enrollment is attempted. [CI run](https://github.com/guiskas/ha-termalin-connector/actions/runs/51875263857): both AMD64 and ARM64 native jobs passed, with 59 passing check messages each. The in-place update was validated on physical HAOS AMD64; fresh cloud registration with 0.2.2 remains pending.
