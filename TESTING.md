@@ -94,6 +94,21 @@ Full synthetic campaign: 48/48 PASS, 50 records including baseline/extra, real l
 
 Key custody and service-manager scheduling are **proposals only**; live authorization, authenticating target and server-side filtering, real cancellation, physical ARM64 and pilot pending. No new evidence of the prior real 0.2.3 observation. See [robustness, reproduction and limits](lab/observer/ROBUSTNESS.md).
 
+### HAOS-024-OBS-004 — candidate target projection and manual integration gate (2026-12-28)
+
+**PASS in offline laboratory: 117/117 unit tests (78 regression + 39 new).** Linux AMD64, Python 3.12.16 and jq 1.7. No live Termalin/SSH/HAOS calls, deployment, app or wrapper change, or release.
+
+| Group | Result |
+| --- | --- |
+| Local jq projection, log-window and frame validation | 19/19 PASS |
+| Synthetic manual preflight policy/review gate | 14/14 PASS |
+| Mock reply and journal integration | 6/6 PASS |
+| OBS-001 through OBS-003 regression | 78/78 PASS |
+
+The local filter used synthetic data only. It returns a token-empty boolean only for a verified exact string; unknown or masked semantics return null. Recognized timestamped log lines are counted only within a partial window, not as unique events or continuous availability. The preflight blocks unauthorized, stale or ambiguous targets and changed policy/review. Synthetic 48/48 slots passed (50 records including baseline and extra), with an injected clock and fixture-only approvals, not a 48-hour wall-clock run. No physical ARM64 testing. The real collector, verified target API/CLI, server-side bounds, actual authorization, remote cancellation and real pilot remain pending.
+
+See [integration contract and acceptance checklist](lab/observer/INTEGRATION.md).
+
 ## 0.2.2 — connector display name
 
 The native CI suite checks the default name HAOS, explicitly configured and empty names, a custom Unicode name with spaces, invalid controls and length, and unchanged persisted identity even when a different enrollment name is configured. Name changes are supplied only during first enrollment via TERMALIN_NAME; no automatic renaming or cloud re-enrollment is attempted. [CI run](https://github.com/guiskas/ha-termalin-connector/actions/runs/51875263857): both AMD64 and ARM64 native jobs passed, with 59 passing check messages each. The in-place update was validated on physical HAOS AMD64; fresh cloud registration with 0.2.2 remains pending.
