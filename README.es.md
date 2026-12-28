@@ -10,6 +10,8 @@ La versión 0.2.2 añade un nombre visible configurable para los nuevos registro
 
 En la 0.2.3 se ha validado la instalación existente en HAOS AMD64 físico: nombre e identidad conservados, token vacío, acceso SSH/MCP con protección activa y reconexión autónoma tras un reinicio completo (aproximadamente 55 segundos de desconexión observada). Las [pruebas nativas AMD64/ARM64](https://github.com/guiskas/ha-termalin-connector/actions/runs/51986953974) han finalizado correctamente. La observación de estabilidad de 48 horas finalizó el 28/12/2026: el control final fue satisfactorio, con la misma identidad y marca de arranque, SSH protegido y token vacío. El resumen de cierre informa de 48/48 comprobaciones operativas satisfactorias, pero solo son directamente revisables 25 registros de ejecución y el resultado técnico completo final; los logs históricos son incompletos. No acredita disponibilidad continua. Siguen pendientes HAOS ARM64 físico y un nuevo registro real. Véase [detalle de pruebas](TESTING.md).
 
+El [plan de observabilidad](wiki/Observability.md#español) propone conservar registros privados y acotados de comprobaciones correctas, fallidas y ausentes en futuras pruebas (HAOS-023-STABILITY-002). Es solo documentación: aún no se ha implementado ni publicado una 0.2.4.
+
 ## Instalación
 
 **Importante: borra el token de un solo uso tras el registro, reinicia el complemento y comprueba que la misma identidad vuelve a conectar.**
