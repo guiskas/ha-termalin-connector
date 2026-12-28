@@ -8,12 +8,14 @@
 
 **OBS-004 follow-up:** see [candidate target-side projection and manual authorization gate](INTEGRATION.md). The four-module suite exercises jq using synthetic data only; no live adapter, server preflight or authorization.
 
+**OBS-005 follow-up:** see [bounded full local collector rehearsal](COLLECTOR.md). The five-module suite uses a fixed synthetic HA CLI and real local jq, never the live HA CLI or Termalin.
+
 ## Run tests
 
 From this directory:
 
 ```sh
-python3 -m unittest -v test_observer test_sim_adapter test_bounded_adapter test_integration_contract
+python3 -m unittest -v test_observer test_sim_adapter test_bounded_adapter test_integration_contract test_collector_lab
 ```
 
 All inputs are synthetic, including resource measurements. Tests cover OBS-001–005 in the [design](../../wiki/Observability.md), not OBS-006/007. No production service is needed. A CLI smoke test was additionally run with a disposable directory.
