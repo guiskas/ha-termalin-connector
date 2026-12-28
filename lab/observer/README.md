@@ -2,14 +2,16 @@
 
 **Laboratory only / Solo laboratorio.** This is an external, offline journal prototype, not an installed add-on, scheduler, SSH/MCP adapter, telemetry service or version 0.2.4. No HAOS or Termalin connections are made. It uses Python 3.10+ standard library and local POSIX storage; validated on Linux x86_64 with Python 3.12.16. Windows is not supported by this prototype. ARM64 execution has not been tested.
 
-**OBS-002 follow-up:** the [simulated adapter and manually driven UTC scheduler](SIMULATION.md) have since been added on the derived laboratory branch. The journal itself is unchanged, with no live transport or deployment. Run both test modules for the combined suite.
+**OBS-002 follow-up:** the [simulated adapter and manually driven UTC scheduler](SIMULATION.md) have since been added on the derived laboratory branch. The journal itself is unchanged, with no live transport or deployment. The OBS-002 documentation records its two-module suite.
+
+**OBS-003 follow-up:** see [bounded local fixture runner and custody/scheduling proposal](ROBUSTNESS.md). The three-module suite now includes real local process deadline/cancellation tests; no live adapter or scheduling.
 
 ## Run tests
 
 From this directory:
 
 ```sh
-python3 -m unittest -v test_observer
+python3 -m unittest -v test_observer test_sim_adapter test_bounded_adapter
 ```
 
 All inputs are synthetic, including resource measurements. Tests cover OBS-001–005 in the [design](../../wiki/Observability.md), not OBS-006/007. No production service is needed. A CLI smoke test was additionally run with a disposable directory.
