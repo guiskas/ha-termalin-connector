@@ -6,12 +6,14 @@
 
 **OBS-003 follow-up:** see [bounded local fixture runner and custody/scheduling proposal](ROBUSTNESS.md). The three-module suite now includes real local process deadline/cancellation tests; no live adapter or scheduling.
 
+**OBS-004 follow-up:** see [candidate target-side projection and manual authorization gate](INTEGRATION.md). The four-module suite exercises jq using synthetic data only; no live adapter, server preflight or authorization.
+
 ## Run tests
 
 From this directory:
 
 ```sh
-python3 -m unittest -v test_observer test_sim_adapter test_bounded_adapter
+python3 -m unittest -v test_observer test_sim_adapter test_bounded_adapter test_integration_contract
 ```
 
 All inputs are synthetic, including resource measurements. Tests cover OBS-001–005 in the [design](../../wiki/Observability.md), not OBS-006/007. No production service is needed. A CLI smoke test was additionally run with a disposable directory.
