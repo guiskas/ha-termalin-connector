@@ -60,6 +60,23 @@ CLI smoke exercised init, ingest baseline, ingest slot, duplicate, summary and e
 
 Design decisions: strict within-hour timestamps, first recorded attempt preserved, fixed 0.2.3 AMD64 reference profile, optional agent version, null unknown counts, private journal 0700/0600 with lock/atomic replace and bounded committed bytes. Retention pruning happens on access; no idle background expiry without a future authorized scheduler. The journal trusts typed values and private-baseline comparisons from its future adapter; it has no actual remote transport and does not infer a live tunnel. No publication to main or app version change in this phase.
 
+### HAOS-024-OBS-002 — simulated adapter and slot scheduler (2026-12-28)
+
+**PASS in offline laboratory only: 53/53 unit tests (25 journal regression + 28 new).** Linux AMD64, Python 3.12.16; standard library only. Derived branch `lab/haos-024-obs-002` (not merged into main). No live HAOS, Termalin, SSH, credentials, background scheduler, deployment, release or add-on/wrapper changes. No physical ARM64 run.
+
+| New test group | Result |
+| --- | --- |
+| Typed simulated adapter (including inaccessible, incomplete, hostile or inconsistent input) | 10/10 PASS |
+| Private reference authentication, persistence and comparison | 11/11 PASS |
+| Explicit UTC slot scheduler, concurrency and recovery | 7/7 PASS |
+| OBS-001 regression | 25/25 PASS |
+
+The synthetic full campaign records 48/48 hourly PASS slots plus baseline and extra (50 records). In a separate synthetic recovery scenario: first slot UNREACHABLE, duplicate skipped; jump to slot 4 PASS, two MISSING and 44 future slots. The clock is injected, not a 48-hour wall-clock run. Storage failure tests simulate errors, not physical disk or power failures.
+
+The adapter consumes typed fixtures, not a wire protocol. Identity, name and boot marker are compared against an explicitly pinned baseline with separate authenticated HMAC-SHA256 tags, using a caller-supplied 32-byte key (synthetic in tests). Raw references, key and tags are not exported. The private file is permission-restricted; missing, altered or wrong-key reference fails closed. It does not authenticate a remote host. Key custody and an authenticating live adapter remain future work.
+
+Manual ticks only evaluate the current open UTC slot, without backfill or replacement of a committed failure. Scheduler lock serializes cooperating instances; late or clock-regressed observations are discarded. Typed timeout errors are simulated: no enforced timeout, transport, OS-level scheduling or continuous monitoring. No proof of availability or reconstruction of the earlier 0.2.3 observation is claimed. See [simulation and limits](lab/observer/SIMULATION.md).
+
 ## 0.2.2 — connector display name
 
 The native CI suite checks the default name HAOS, explicitly configured and empty names, a custom Unicode name with spaces, invalid controls and length, and unchanged persisted identity even when a different enrollment name is configured. Name changes are supplied only during first enrollment via TERMALIN_NAME; no automatic renaming or cloud re-enrollment is attempted. [CI run](https://github.com/guiskas/ha-termalin-connector/actions/runs/51875263857): both AMD64 and ARM64 native jobs passed, with 59 passing check messages each. The in-place update was validated on physical HAOS AMD64; fresh cloud registration with 0.2.2 remains pending.
