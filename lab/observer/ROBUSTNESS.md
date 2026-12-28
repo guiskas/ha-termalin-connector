@@ -1,0 +1,38 @@
+# HAOS-024-OBS-003 — bounded fixture transport and integration
+
+**Offline laboratory only.** No real Termalin/MCP/SSH calls, HAOS or server access, background automation, service, key installation, app code change or release. The original journal and simulated scheduler stay unchanged.
+
+## Reproduce
+
+From this directory:
+
+```sh
+python3 -m unittest -v test_observer test_sim_adapter test_bounded_adapter
+```
+
+Linux AMD64, Python 3.12.16; standard library only. 78/78 unit tests (53 regression + 25 new: 5 frame/projection, 14 worker, 6 integration). A full 48-slot trial actually spawned local fixture workers, with an injected UTC clock (50 records including baseline and extra). It was not a 48-hour wall-clock run. A separate mixed case retained 7/8 due slots: 2 PASS, 1 FAIL (synthetic identity change), 1 UNREACHABLE, 3 PARTIAL, 1 MISSING, 40 future. Cancellation and timeout were exercised against a real sleeping local child; no remote connection was attempted. Cleanup uncertainty is fault-injected **after** real reap, not a physical unkillable process. These results do not extend the earlier 0.2.3 live stability evidence.
+
+In a separate local timing check, five runs per group: configured deadline 150 ms, elapsed min/median/max 153/153/153 ms; cancellation requested 100 ms after spawn, elapsed from start 104/110/123 ms. Measurements include local process overhead/cleanup. Sample sizes are small, and these are observations of this lab, not hard guarantees/remote latency benchmarks.
+
+## Bounded contract
+
+`BoundedFixtureSource` is a callable accepted by `SimulatedScheduler`. It spawns one fixed trusted Python script (`fixture_worker.py`) with an allowlisted scenario. No arbitrary argv/shell, no user-supplied command, no credential/key argument, explicitly minimal environment, closed unrelated descriptors, stdin and stderr to DEVNULL. Its raw JSON stdout is confined to a bounded in-memory pipe; no raw stdout/stderr is persisted or printed by the runner. This is a trusted fixture worker, **not an OS sandbox**.
+
+- Positive deadline (default 2 s, allowable 0.05–10 s) measured with monotonic time; cancellation via a caller-owned threading.Event; polling at most 25 ms in normal operation. Do not clear the event during a call. No automatic retry.
+- At most 64 KiB frame; reject overflow, invalid UTF-8/JSON, duplicate keys (including nested), nonfinite JSON numbers, non-object roots, and trailing data. The cap bounds frame size, not the whole process's RSS. Normal JSON parsing is synchronous on the bounded frame.
+- Nonblocking reads; even stdout EOF does not count as process completion. Require exit 0 and a valid frame; discard a success-shaped frame from a nonzero worker exit. The local worker exit code is not an SSH exit code.
+- Timeout/cancel/output cap/error: stop the owned direct fixture child if still running, close pipe and reap; budget up to an additional 0.5 s for wait. Uncertain cleanup latches the instance closed (no new child on that instance). Fixed worker never forks. No process-tree or remote cancellation claim. OS creation, scheduling, kill, disk work, synchronous parsing and other kernel stalls may exceed the deadline; the scheduler's journal lock/fsync are outside the worker deadline. A real hanging kernel task is not proven terminable.
+- After stop, no stale metrics/identity/logs. A worker deadline maps to command_timeout/PARTIAL (not proven connection outage); cancellation, malformed frame, output cap and other runner errors map to unknown/PARTIAL. Valid synthetic connection failure maps to UNREACHABLE. Cancellation before a request creates no child; a canceled slot already attempted is recorded PARTIAL if still in its window. Duplicate committed slots are not overwritten. If a valid result finishes outside the slot, scheduler discards it. Cancellation racing a successful result or journal commit is not transactional rollback.
+- last_result is a fixed local, transient diagnostic; journal v1 persists outcomes, transport and local duration, not a separate cancellation or parser-rejection reason. A future schema may add fixed reason codes, without copying exception messages. Do not confuse worker success, read success and remote availability.
+
+Projection before the OBS-002 adapter keeps only typed field paths and private identity inputs needed for comparison. Token-empty must already be a real boolean; no inference from a token. Raw IP, token, SSH user, raw logs, unknown fields and exception messages are discarded. The privately compared name, UUID and boot value still traverse in-memory synthetic JSON; neither these, the HMAC key, nor tags enter the export. Private reference remains mode 0600. A compromised trusted source may still lie or encode data in allowed numeric/version fields; neither filtering nor the local HMAC establishes remote authenticity. Actual server-side filtering and authorization must precede any live adapter; fixture values are not proof that real tools match this contract.
+
+## Key custody and scheduling proposal (not installed)
+
+Keep the observer external, as a dedicated least-privilege account on an authorized future host with an owned 0700 campaign directory. Generate a distinct 32-byte random key per campaign using an approved local secret manager; provide the key through a restricted credential file/FD to the observer only (never argv, environment, journal, GitHub or worker). A service-manager credential mechanism is one candidate, to be verified on the chosen host. Reject symlinks, wrong owner/mode, wrong length, missing/changed key or reference. Use an authorized encrypted backup of reference and key together if recovery is needed; no silent repin or mid-campaign rotation. Establish retention and explicit review/cleanup of key and private reference on closure. Key loss means evidence cannot be resumed with a trusted comparison; do not reconstruct an identity. A same-UID attacker/compromised host and key holder are outside the local HMAC threat model; rollback/replay of a valid reference/journal is not prevented.
+
+Propose a service-manager timer or explicitly authorized external scheduler for one tick per UTC slot, not a loop in HAOS. Use a single campaign and cooperating writer; set deadlines comfortably within the open slot, preserve duplicate/missing semantics, mark unavailable data, no repair or retry of committed failure. Define a separate operational health alert (missing control vs observed outage), test restarts and clock changes, review process-tree cancellation and target permissions. No actual timer, credential provisioning, service or host modifications in OBS-003. Live adapter and a real pilot require separate approval and documented remote API/command contract, server-side boolean/token filtering and log summarization, secret custody, hardening, and end-to-end testing. Physical ARM64 and wrapper regression if changed remain pending.
+
+## Español
+
+Adaptador local con proceso hijo controlado, deadline monotónico, cancelación, límite de salida de 64 KiB y validación estricta de JSON. El filtrado tipificado elimina los datos no necesarios antes de llamar al adaptador privado anterior. Deadline/errores locales son PARTIAL, no una caída de red demostrada; se preserva el primer intento registrado y las franjas sin observación. Cancelar antes del inicio no crea un proceso, pero la muestra intentada puede quedar como PARTIAL. No se conserva el diagnóstico local detallado en el esquema v1. Se ha probado la finalización y recolección del hijo directo; no es un sandbox ni cancela procesos o sesiones remotas. Propuesta de custodia y planificación solo documental. 78/78 pruebas de laboratorio superadas, sin 48 horas de reloj real, sin instalar 0.2.4 y sin tocar HAOS.
