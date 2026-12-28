@@ -40,7 +40,7 @@ El código de estas medidas puede revisarse en [config.yaml](../termalin/config.
 | 0.2.3 instalada en HAOS AMD64 físico y reinicio completo | Superada: mismo nombre e identidad, token vacío, SSH/MCP y protección activa; aproximadamente 55 segundos de desconexión observada. |
 | Instalación, registro y conexión en HAOS ARM64 físico | Pendiente. |
 | Registro nuevo real con nombre configurable | Pendiente. |
-| Estabilidad durante 48 horas (0.2.3) | En curso; sin resultado final. Muestreo horario, no vigilancia continua. |
+| Estabilidad durante 48 horas (0.2.3) | Cerrada el 28/12/2026: control final satisfactorio, identidad, marca de arranque y protecciones conservadas. Resumen: 48/48 satisfactorias; revisión directa limitada a 25 registros de ejecución y al resultado técnico final. Logs incompletos; no vigilancia continua. |
 
 Los resultados no constituyen una certificación. Consulta el [registro completo](../TESTING.md) para el alcance exacto de cada prueba; los identificadores y datos privados de la instalación no se publican.
 
@@ -86,7 +86,7 @@ The controls can be reviewed in [config.yaml](../termalin/config.yaml), [init.sh
 | Installed 0.2.3 on physical AMD64 HAOS and full reboot | Passed: same name and identity, empty token, SSH/MCP and protection enabled; approximately 55 seconds observed offline. |
 | Physical ARM64 HAOS installation, enrollment and connection | Pending. |
 | Fresh real enrollment with configurable name | Pending. |
-| 48-hour stability observation (0.2.3) | In progress; no final result. Hourly sampling, not continuous monitoring. |
+| 48-hour stability observation (0.2.3) | Closed 28 December 2026: final control passed, identity, host boot marker and protections retained. Summary reports 48/48 successes; direct review limited to 25 execution records and final technical result. Incomplete logs; not continuous monitoring. |
 
 These results are not a certification. See the [complete test record](../TESTING.md) for scope; private installation data and identifiers are not published.
 
