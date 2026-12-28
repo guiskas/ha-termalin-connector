@@ -38,6 +38,10 @@ The initial extra observation is not one of the 48 scheduled checks. A completed
 
 Physical ARM64 HAOS, fresh real enrollment with the customizable name and visual confirmation of the installed artwork remain pending.
 
+### HAOS-023-STABILITY-002 — documentation closure and observability plan (2026-12-28)
+
+**Documentation complete; implementation and new tests pending.** Reviewed the current 0.2.3 wrapper, configuration and CI against the limited 48-hour evidence above. The published version remains 0.2.3 experimental. The [bilingual observability plan](wiki/Observability.md) defines a proposed external read-only observer, bounded private evidence retention, explicit unknown/failure handling, and seven acceptance tests (OBS-001–007). A possible 0.2.4 wrapper change is a later, conditional design; it does not assert live tunnel state. No HAOS change, new test run, release or continuous-availability claim is made in this phase.
+
 ## 0.2.2 — connector display name
 
 The native CI suite checks the default name HAOS, explicitly configured and empty names, a custom Unicode name with spaces, invalid controls and length, and unchanged persisted identity even when a different enrollment name is configured. Name changes are supplied only during first enrollment via TERMALIN_NAME; no automatic renaming or cloud re-enrollment is attempted. [CI run](https://github.com/guiskas/ha-termalin-connector/actions/runs/51875263857): both AMD64 and ARM64 native jobs passed, with 59 passing check messages each. The in-place update was validated on physical HAOS AMD64; fresh cloud registration with 0.2.2 remains pending.
